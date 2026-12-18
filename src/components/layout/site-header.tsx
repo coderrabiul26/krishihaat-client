@@ -24,9 +24,9 @@ function isActive(pathname: string, href: string) {
 function dashboardHref(role: AppUser["role"]) {
   // Role-aware dashboard entry. /dashboard resolves to the user's dashboard area.
   // Keep explicit mapping so the link always lands on the correct role dashboard.
-  if (role === "admin") return "/dashboard/admin/crops";
-  if (role === "operator") return "/dashboard/operator/my-batches";
-  return "/dashboard/profile";
+  if (role === "admin") return "/dashboard/admin";
+  if (role === "operator") return "/dashboard/operator";
+  return "/dashboard/user";
 }
 
 function roleLabel(role: AppUser["role"]) {

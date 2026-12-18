@@ -2,29 +2,46 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CreditCard, Home, ListChecks, Package, PlusCircle, ShoppingBag, User, Wheat } from "lucide-react";
+import {
+  CreditCard,
+  Home,
+  LayoutDashboard,
+  ListChecks,
+  Package,
+  PlusCircle,
+  ShoppingBag,
+  User,
+  Users,
+  Wheat,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { AppRole } from "@/types";
 
 type NavItem = { href: string; label: string; icon: typeof User };
 
-const common: NavItem[] = [
-  { href: "/dashboard/profile", label: "My Profile", icon: User },
-  { href: "/dashboard/orders", label: "My Orders", icon: ShoppingBag },
-  { href: "/dashboard/payments", label: "Payment History", icon: CreditCard },
-];
+const profile: NavItem[] = [{ href: "/dashboard/profile", label: "My Profile", icon: User }];
 
 const byRole: Record<AppRole, NavItem[]> = {
-  user: [...common],
+  user: [
+    { href: "/dashboard/user", label: "Overview", icon: LayoutDashboard },
+    ...profile,
+    { href: "/dashboard/user/orders", label: "My Orders", icon: ShoppingBag },
+    { href: "/dashboard/user/payments", label: "Payment History", icon: CreditCard },
+  ],
   operator: [
-    ...common,
+    { href: "/dashboard/operator", label: "Overview", icon: LayoutDashboard },
+    ...profile,
     { href: "/dashboard/operator/add-batch", label: "Add Batch", icon: PlusCircle },
     { href: "/dashboard/operator/my-batches", label: "My Batches", icon: ListChecks },
     { href: "/dashboard/operator/orders", label: "Batch Orders", icon: Package },
   ],
   admin: [
-    ...common,
+    { href: "/dashboard/admin", label: "Overview", icon: LayoutDashboard },
+    ...profile,
     { href: "/dashboard/admin/crops", label: "Manage Crops", icon: Wheat },
+    { href: "/dashboard/admin/users", label: "Manage Users", icon: Users },
+    { href: "/dashboard/admin/batches", label: "All Batches", icon: Package },
+    { href: "/dashboard/admin/transactions", label: "Transactions", icon: CreditCard },
   ],
 };
 
@@ -38,7 +55,7 @@ export function DashboardNav({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
-  const items = byRole[role] ?? common;
+  const items = byRole[role] ?? byRole.user;
 
   return (
     <nav className="flex h-full flex-col gap-1 p-3" aria-label="Dashboard navigation">
@@ -50,7 +67,10 @@ export function DashboardNav({
 
       {items.map((item) => {
         const Icon = item.icon;
-        const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+        const active =
+          item.href === "/dashboard/user" || item.href === "/dashboard/operator" || item.href === "/dashboard/admin"
+            ? pathname === item.href
+            : pathname === item.href || pathname.startsWith(`${item.href}/`);
         return (
           <Link
             key={item.href}

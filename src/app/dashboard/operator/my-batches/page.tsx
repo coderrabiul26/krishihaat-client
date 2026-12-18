@@ -297,7 +297,7 @@ function MyBatchesManager({ user }: { user: AppUser }) {
                             <Button size="sm" variant="outline" onClick={() => setStatusTarget({ batch, next: "delivered" })} disabled={!user.isVerified}>Mark Delivered</Button>
                           )}
                           <Button asChild size="sm" variant="outline">
-                            <Link href={`/dashboard/operator/orders?batchId=${batch.id}`}>View Orders</Link>
+                            <Link href={`/dashboard/operator/my-batches/${batch.id}`}>View Orders</Link>
                           </Button>
                           <Button size="sm" variant="outline" onClick={() => setDeleteTarget(batch)}>Delete</Button>
                         </div>
