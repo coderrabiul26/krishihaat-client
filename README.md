@@ -95,6 +95,14 @@ See [`.env.example`](./.env.example) for the full list.
 - Operator: batch management, order visibility, batch status updates (verified operators)
 - Admin: crop master data, operator verification, user/batch/transaction oversight, analytics
 
+## AI Assistant (Milestone 6)
+
+- Page: `/ai-assistant` (linked from the navbar)
+- API: `POST /api/ai/assist` (buyer-authenticated; JWT required)
+- What it does: answers buyer questions about open harvest batches, prices, availability, districts, and harvest timing using live KrishiHaat DB context.
+- Gemini runs **server-side only** in the API (`GEMINI_API_KEY`); the browser never calls Gemini directly.
+- UI includes loading state and friendly error messages (including unavailable/rate-limit cases).
+
 ## Project Structure
 
 ```text
