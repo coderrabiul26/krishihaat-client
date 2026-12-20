@@ -17,7 +17,7 @@ type Props = {
 const copy = {
   success: {
     title: "Payment confirmed",
-    message: "Your payment was validated with SSLCommerz and your pre-order is confirmed.",
+    message: "Your payment was verified with Stripe and your pre-order is confirmed.",
     icon: CheckCircle2,
     color: "text-green-700",
   },

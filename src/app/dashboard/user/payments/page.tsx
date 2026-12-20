@@ -7,7 +7,7 @@ export default function UserPaymentsPage() {
   return (
     <DashboardShell
       title="Payment History"
-      description="All SSLCommerz transactions linked to your account."
+      description="All Stripe transactions linked to your account."
       allowedRoles={["user"]}
     >
       {() => <MyPaymentsData />}

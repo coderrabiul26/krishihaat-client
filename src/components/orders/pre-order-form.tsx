@@ -160,7 +160,7 @@ export function PreOrderForm({ batch }: Props) {
         ) : !user ? (
           <div className="space-y-4">
             <p className="text-sm text-slate-600">
-              Sign in with a buyer account to pre-order from this harvest batch and pay securely via SSLCommerz.
+              Sign in with a buyer account to pre-order from this harvest batch and pay securely via Stripe.
             </p>
             <Button asChild className="w-full">
               <Link href={`/login?next=${encodeURIComponent(`/batches/${batch.id}`)}`}>
@@ -263,10 +263,10 @@ export function PreOrderForm({ batch }: Props) {
 
             <Button type="submit" className="w-full" disabled={submitting}>
               {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {submitting ? "Opening secure payment…" : "Pay with SSLCommerz"}
+              {submitting ? "Opening secure payment…" : "Pay with Stripe"}
             </Button>
             <p className="text-center text-xs text-slate-500">
-              Stock is reserved only after a validated payment.
+              Stock is reserved only after a verified Stripe payment.
             </p>
           </form>
         )}

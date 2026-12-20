@@ -144,7 +144,7 @@ export function MyPaymentsData() {
       <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
         <PackageOpen className="mx-auto h-8 w-8 text-slate-400" />
         <p className="mt-3 font-medium text-slate-800">No transactions yet</p>
-        <p className="mt-1 text-sm text-slate-600">Your SSLCommerz transactions will appear here.</p>
+        <p className="mt-1 text-sm text-slate-600">Your Stripe transactions will appear here.</p>
       </div>
     );
   }
