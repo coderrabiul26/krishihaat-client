@@ -1,4 +1,4 @@
-# KrishiHaat Web ??
+# KrishiHaat Web
 
 Client-side web app for **KrishiHaat** ? a farm-to-home harvest pre-order platform (Assignment-10, Category 0008).
 
@@ -8,14 +8,14 @@ Lets buyers browse upcoming harvest batches and place pre-orders, while operator
 
 ## Live URL
 
-- **Live Site:** _Pending deployment_
+- **Live Site:** https://krishshihaat-client.vercel.app/
 - **Client Repo:** https://github.com/coderrabiul26/krishihaat-client
 - **Server Repo:** https://github.com/coderrabiul26/krishihaat-server
 
 ## Admin Credentials
 
-- **Email:** `admin@krishihaat.local`
-- **Password:** `Admin@123`
+- **Email:** `admin@email.com`
+- **Password:** `Aasdf1234`
 
 > Default local seed credentials (configured in the API seed script). For a deployed demo, use the configured admin credentials.
 
