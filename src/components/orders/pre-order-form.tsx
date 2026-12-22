@@ -3,9 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Loader2, Lock, ShoppingBasket } from "lucide-react";
+import { Loader2, ShoppingBasket } from "lucide-react";
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -25,6 +24,7 @@ export function PreOrderForm({ batch }: Props) {
   const maxKg = Math.max(0, Math.min(batch.availableKg, 100000));
   const [authLoading, setAuthLoading] = useState(true);
   const [user, setUser] = useState<AppUser | null>(null);
+  const [showForm, setShowForm] = useState(false);
   const [quantity, setQuantity] = useState(String(batch.minOrderKg));
   const [district, setDistrict] = useState("");
   const [address, setAddress] = useState("");
@@ -71,7 +71,15 @@ export function PreOrderForm({ batch }: Props) {
   }, [amount, batch.pricePerKg, batch.deliveryCharge]);
 
   const harvestPassed = isBangladeshDatePassed(batch.harvestDate);
-  const closed = batch.status !== "open" || batch.availableKg <= 0 || harvestPassed;
+  const soldOut = batch.status === "open" && batch.availableKg <= 0;
+  const unavailableReason = harvestPassed
+    ? "Pre-orders are closed because the harvest date has passed."
+    : batch.status !== "open"
+      ? `This batch is not accepting pre-orders (status: ${batch.status}).`
+      : soldOut
+        ? "This batch is sold out."
+        : null;
+  const closed = unavailableReason !== null;
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -138,41 +146,33 @@ export function PreOrderForm({ batch }: Props) {
       <CardContent>
         {closed ? (
           <div className="space-y-3">
-            <Badge variant={batch.status === "cancelled" || batch.availableKg <= 0 ? "red" : "amber"}>
-              {batch.status !== "open"
-                ? `Batch ${batch.status}`
-                : batch.availableKg <= 0
-                  ? "Sold out"
-                  : "Harvest date passed"}
-            </Badge>
-            <p className="text-sm text-slate-600">
-              {batch.status !== "open"
-                ? "This batch is not accepting pre-orders."
-                : batch.availableKg <= 0
-                  ? "All stock for this batch has been reserved."
-                  : "Pre-orders are closed because the expected harvest date has passed."}
-            </p>
+            <Button type="button" className="w-full" disabled>
+              Pre-Order Now
+            </Button>
+            <p className="text-sm text-slate-600">{unavailableReason}</p>
           </div>
         ) : authLoading ? (
-          <p className="flex items-center gap-2 text-sm text-slate-600">
-            <Loader2 className="h-4 w-4 animate-spin" /> Checking account...
-          </p>
+          <Button type="button" className="w-full" disabled>
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            Pre-Order Now
+          </Button>
         ) : !user ? (
-          <div className="space-y-4">
-            <p className="text-sm text-slate-600">
-              Sign in with a buyer account to pre-order from this harvest batch and pay securely via Stripe.
-            </p>
-            <Button asChild className="w-full">
-              <Link href={`/login?next=${encodeURIComponent(`/batches/${batch.id}`)}`}>
-                <Lock className="mr-2 h-4 w-4" />
-                Sign in to pre-order
-              </Link>
-            </Button>
-          </div>
+          <Button asChild className="w-full">
+            <Link href={`/login?next=${encodeURIComponent(`/batches/${batch.id}`)}`}>
+              Pre-Order Now
+            </Link>
+          </Button>
         ) : user.role !== "user" ? (
-          <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-            Only buyers can place orders.
+          <div className="space-y-3">
+            <Button type="button" className="w-full" disabled>
+              Pre-Order Now
+            </Button>
+            <p className="text-sm text-amber-800">Only buyers can place orders.</p>
           </div>
+        ) : !showForm ? (
+          <Button type="button" className="w-full" onClick={() => setShowForm(true)}>
+            Pre-Order Now
+          </Button>
         ) : (
           <form onSubmit={submit} className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
@@ -263,7 +263,7 @@ export function PreOrderForm({ batch }: Props) {
 
             <Button type="submit" className="w-full" disabled={submitting}>
               {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {submitting ? "Opening secure payment…" : "Pay with Stripe"}
+              {submitting ? "Opening secure payment..." : "Pay with Stripe"}
             </Button>
             <p className="text-center text-xs text-slate-500">
               Stock is reserved only after a verified Stripe payment.
