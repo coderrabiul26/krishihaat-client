@@ -1,10 +1,29 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { Loader2, PackageOpen } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { apiFetch } from "@/lib/api";
-import { cn } from "@/lib/utils";
+import {
+  cn,
+  formatDate,
+  formatDateTime,
+  formatKg,
+  formatMoney,
+  orderStatusVariant,
+  paymentStatusVariant,
+} from "@/lib/utils";
 import type { Order, PaymentRecord } from "@/types/domain";
 import { OrderCard } from "./order-card";
 import { PaymentHistoryTable } from "./payment-history-table";
@@ -100,11 +119,92 @@ export function MyOrdersData() {
           </Button>
         </div>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
-          {filteredOrders.map((order) => (
-            <OrderCard key={order.id} order={order} />
-          ))}
-        </div>
+        <>
+          <Card className="hidden overflow-hidden lg:block">
+            <CardContent className="px-0">
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Batch / Crop</TableHead>
+                      <TableHead>Quantity</TableHead>
+                      <TableHead>Delivery</TableHead>
+                      <TableHead>Total</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead>Payment</TableHead>
+                      <TableHead>Transaction</TableHead>
+                      <TableHead>Details</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {filteredOrders.map((order) => (
+                      <TableRow key={order.id}>
+                        <TableCell>
+                          <div className="flex items-center gap-3">
+                            {order.image ? (
+                              /* eslint-disable-next-line @next/next/no-img-element */
+                              <img
+                                src={order.image}
+                                alt={order.batchTitle}
+                                className="h-12 w-12 shrink-0 rounded-md border border-slate-200 object-cover"
+                                loading="lazy"
+                              />
+                            ) : null}
+                            <div className="min-w-0">
+                              <p className="font-medium text-slate-900">{order.batchTitle}</p>
+                              <p className="text-sm">{order.cropName}</p>
+                              <p className="text-xs text-slate-500">{order.farmName}</p>
+                            </div>
+                          </div>
+                        </TableCell>
+                        <TableCell>
+                          <p className="font-medium">{formatKg(order.quantityKg)}</p>
+                          <p className="text-xs text-slate-500">
+                            {formatMoney(order.pricePerKg)} per kg · harvest {formatDate(order.harvestDate)}
+                          </p>
+                        </TableCell>
+                        <TableCell>
+                          <p className="font-medium">{order.deliveryDistrict}</p>
+                          <p className="text-xs text-slate-500">{order.deliveryAddress}</p>
+                        </TableCell>
+                        <TableCell>
+                          <p className="font-semibold text-green-700">{formatMoney(order.totalAmount)}</p>
+                          <p className="text-xs text-slate-500">Delivery {formatMoney(order.deliveryCharge)}</p>
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={orderStatusVariant(order.status)}>{order.status}</Badge>
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={paymentStatusVariant(order.paymentStatus)}>
+                            {order.paymentStatus.replace("_", " ")}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-xs text-slate-500">
+                          <p>{formatDateTime(order.createdAt)}</p>
+                          <p className="font-mono">{order.tranId}</p>
+                        </TableCell>
+                        <TableCell>
+                          <Link
+                            href={`/batches/${order.batchId}`}
+                            className="text-sm font-medium text-green-700 underline-offset-4 hover:underline"
+                          >
+                            View batch details
+                          </Link>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </CardContent>
+          </Card>
+
+          <div className="grid gap-4 lg:hidden">
+            {filteredOrders.map((order) => (
+              <OrderCard key={order.id} order={order} showImage />
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

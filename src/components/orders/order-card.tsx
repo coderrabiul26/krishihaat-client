@@ -14,18 +14,31 @@ import type { Order } from "@/types/domain";
 export function OrderCard({
   order,
   showBuyerDetails = false,
+  showImage = false,
 }: {
   order: Order;
   showBuyerDetails?: boolean;
+  showImage?: boolean;
 }) {
   return (
     <Card className="overflow-hidden">
       <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 pb-3">
-        <div className="min-w-0">
-          <CardTitle className="truncate text-base">{order.batchTitle}</CardTitle>
-          <p className="mt-1 text-xs text-slate-500">
-            {formatDateTime(order.createdAt)} · {order.tranId}
-          </p>
+        <div className="flex min-w-0 items-center gap-3">
+          {showImage && order.image ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={order.image}
+              alt={order.batchTitle}
+              className="h-12 w-12 shrink-0 rounded-md border border-slate-200 object-cover"
+              loading="lazy"
+            />
+          ) : null}
+          <div className="min-w-0">
+            <CardTitle className="truncate text-base">{order.batchTitle}</CardTitle>
+            <p className="mt-1 text-xs text-slate-500">
+              {formatDateTime(order.createdAt)} · {order.tranId}
+            </p>
+          </div>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
           <Badge variant={orderStatusVariant(order.status)}>{order.status}</Badge>
