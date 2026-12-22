@@ -5,12 +5,14 @@ import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { apiFetch } from "@/lib/api";
 import { BANGLADESH_DISTRICTS } from "@/lib/constants/districts";
 import type { AppUser } from "@/types";
+import { useDashboardAuth } from "@/components/layout/dashboard-auth-context";
 
 function ProfileForm({ initialUser }: { initialUser: AppUser }) {
   const [user, setUser] = useState<AppUser>(initialUser);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const dashboardAuth = useDashboardAuth();
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,6 +33,8 @@ function ProfileForm({ initialUser }: { initialUser: AppUser }) {
       });
       setUser(res.data ?? user);
       setMessage("Profile updated.");
+      // Keep dashboard shell/top bar in sync after profile edits.
+      await dashboardAuth?.refreshUser();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to update profile.");
     } finally {

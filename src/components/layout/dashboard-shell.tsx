@@ -12,6 +12,7 @@ import { DashboardNav } from "./dashboard-nav";
 import { RoleBadge } from "./role-badge";
 import { UserAvatar } from "./user-avatar";
 import { Button } from "@/components/ui/button";
+import { useDashboardAuth } from "./dashboard-auth-context";
 
 export function DashboardShell({
   children,
@@ -26,6 +27,7 @@ export function DashboardShell({
 }) {
   const router = useRouter();
   const pathname = usePathname();
+  const auth = useDashboardAuth();
   const [user, setUser] = useState<AppUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -33,6 +35,29 @@ export function DashboardShell({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
+    // Reuse dashboard-layout auth when available to avoid a session + /users/me
+    // refetch on every dashboard navigation (each page mounts its own shell).
+    if (auth) {
+      if (auth.loading) return;
+      if (!auth.user) {
+        if (auth.error) {
+          setError(auth.error);
+          setLoading(false);
+          return;
+        }
+        router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+        return;
+      }
+      if (allowedRoles && !allowedRoles.includes(auth.user.role)) {
+        router.replace("/dashboard");
+        return;
+      }
+      setUser(auth.user);
+      setError(auth.error);
+      setLoading(false);
+      return;
+    }
+
     let mounted = true;
     (async () => {
       const session = await authClient.getSession();
@@ -52,7 +77,7 @@ export function DashboardShell({
     return () => {
       mounted = false;
     };
-  }, [router, pathname]);
+  }, [router, pathname, allowedRoles, auth]);
 
   useEffect(() => {
     setMobileOpen(false);
