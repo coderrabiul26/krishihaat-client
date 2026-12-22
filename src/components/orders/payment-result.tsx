@@ -50,7 +50,7 @@ export function PaymentResult({ kind, tranId, orderId, batchId, refundPending, r
           </h1>
           <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
             {isRefund
-              ? "The batch was closed before your order could be confirmed. Your payment is recorded and marked refund pending; please contact support."
+              ? "Sold out, refund pending. This batch no longer had enough stock before your order could be confirmed. Your payment was verified and recorded; please contact support for a refund."
               : item.message}
           </p>
           {reason === "gateway_error" && (
