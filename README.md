@@ -2,7 +2,7 @@
 
 Next.js (App Router) frontend for **KrishiHaat** — a farm-to-home harvest pre-order platform (Assignment-10, Category 0008).
 
-KrishiHaat connects verified farmer groups (Operators) with city buyers. Operators list upcoming harvest batches; buyers pre-order by kilogram and pay online via SSLCommerz.
+KrishiHaat connects verified farmer groups (Operators) with city buyers. Operators list upcoming harvest batches; buyers pre-order by kilogram and pay online via Stripe Checkout.
 
 This repository contains the **client** only. The Express API lives in a separate repository (`krishihaat-server`).
 
@@ -91,16 +91,17 @@ See [`.env.example`](./.env.example) for the full list.
 ## Features (high level)
 
 - Public: home, harvest batch listing/details, about/how-it-works, auth, custom 404
-- Buyer: pre-order, SSLCommerz payment, order tracking, payment history, AI assistant
+- Buyer: pre-order, Stripe Checkout payment, order tracking, payment history, Harvest Assistant (AI)
 - Operator: batch management, order visibility, batch status updates (verified operators)
 - Admin: crop master data, operator verification, user/batch/transaction oversight, analytics
 
 ## AI Assistant (Milestone 6)
 
 - Page: `/ai-assistant` (linked from the navbar)
-- API: `POST /api/ai/assist` (buyer-authenticated; JWT required)
+- API: `POST /api/ai/assist` (buyer-authenticated; valid JWT required)
 - What it does: answers buyer questions about open harvest batches, prices, availability, districts, and harvest timing using live KrishiHaat DB context.
-- Gemini runs **server-side only** in the API (`GEMINI_API_KEY`); the browser never calls Gemini directly.
+- Gemini runs **server-side only** in the Express API (`GEMINI_API_KEY`); the browser never calls Gemini directly.
+- Environment setup: add `GEMINI_API_KEY=your_gemini_api_key` to `api/.env` (server-only). Never put the Gemini API key in `web/.env.local` and never expose it through a `NEXT_PUBLIC_` variable.
 - UI includes loading state and friendly error messages (including unavailable/rate-limit cases).
 
 ## Project Structure
