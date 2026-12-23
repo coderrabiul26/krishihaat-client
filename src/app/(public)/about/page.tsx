@@ -33,7 +33,7 @@ export default function AboutPage() {
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-green-950">Fresh harvests, fairly connected.</h1>
           <p className="mt-4 text-lg text-slate-700">
             KrishiHaat is a farm-to-home harvest pre-order platform for Bangladesh. It helps buyers reserve upcoming
-            harvests by the kilogram while giving farmer groups a clear way to list crops, manage batches, and reach
+            harvests while giving farmer groups a clear way to list crops, manage batches, and reach
             customers directly.
           </p>
         </div>
