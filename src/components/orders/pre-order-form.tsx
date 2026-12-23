@@ -13,7 +13,7 @@ import { Select } from "@/components/ui/select";
 import { apiFetch } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { BANGLADESH_DISTRICTS } from "@/lib/constants/districts";
-import { cn, formatKg, formatMoney, isBangladeshDatePassed } from "@/lib/utils";
+import { formatKg, formatMoney, isBangladeshDatePassed } from "@/lib/utils";
 import type { AppUser } from "@/types";
 import type { Batch, CreateOrderResult } from "@/types/domain";
 
@@ -257,7 +257,7 @@ export function PreOrderForm({ batch }: Props) {
               </div>
               <div className="mt-2 flex justify-between border-t border-slate-200 pt-2 font-semibold">
                 <span>Total payable</span>
-                <span className={cn("text-green-700")}>{formatMoney(total)}</span>
+                <span className="text-green-700">{formatMoney(total)}</span>
               </div>
             </div>
 
