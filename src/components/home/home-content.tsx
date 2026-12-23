@@ -18,7 +18,7 @@ const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0
 const steps = [
   { icon: ShoppingBasket, title: "Choose a Harvest", text: "Browse open batches by crop, district, and harvest date. See price per kg and availability before you commit." },
   { icon: Sprout, title: "Pre-order in kg", text: "Reserve the exact kilograms you need. Minimum order and delivery details are shown clearly on every batch." },
-  { icon: Wallet, title: "Pay Securely", text: "Complete payment through SSLCommerz. Your order is confirmed only after payment is validated." },
+  { icon: Wallet, title: "Pay Securely", text: "Complete payment through Stripe. Your order is confirmed only after payment is validated." },
   { icon: Truck, title: "Get It Delivered After Harvest", text: "Follow batch status from open to dispatched to delivered as farmer groups fulfill your pre-order." },
 ];
 

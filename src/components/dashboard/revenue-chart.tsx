@@ -20,7 +20,7 @@ export function RevenueChart({ data }: { data: CategoryRevenue[] }) {
     <Card>
       <CardHeader>
         <CardTitle>Revenue by crop category</CardTitle>
-        <p className="text-sm text-slate-600">Generated from validated SSLCommerz payments in MongoDB.</p>
+        <p className="text-sm text-slate-600">Generated from validated Stripe payments in MongoDB.</p>
       </CardHeader>
       <CardContent>
         {!rows.length ? (
