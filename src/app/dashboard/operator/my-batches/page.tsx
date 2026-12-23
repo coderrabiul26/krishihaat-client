@@ -252,61 +252,124 @@ function MyBatchesManager({ user }: { user: AppUser }) {
               <p className="mt-1 text-sm text-slate-600">Create your first harvest batch to start receiving pre-orders.</p>
             </div>
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Batch</TableHead>
-                  <TableHead>Harvest</TableHead>
-                  <TableHead>Sold / Total</TableHead>
-                  <TableHead>Price</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
+            <>
+              <div className="hidden lg:block">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Batch</TableHead>
+                      <TableHead>Harvest</TableHead>
+                      <TableHead>Sold / Total</TableHead>
+                      <TableHead>Price</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead className="text-right">Actions</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {batches.map((batch) => {
+                      const soldKg = Math.max(0, batch.totalKg - batch.availableKg);
+                      return (
+                        <TableRow key={batch.id}>
+                          <TableCell>
+                            <div className="flex items-center gap-3">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={batch.image} alt={batch.title} className="h-12 w-12 rounded-md border border-slate-200 object-cover" />
+                              <div>
+                                <p className="font-medium text-slate-900">{batch.title}</p>
+                                <p className="text-xs text-slate-500">{batch.cropName} • {batch.district}</p>
+                              </div>
+                            </div>
+                          </TableCell>
+                          <TableCell>{formatDate(batch.harvestDate)}</TableCell>
+                          <TableCell>{formatKg(soldKg)} / {formatKg(batch.totalKg)}</TableCell>
+                          <TableCell>{formatMoney(batch.pricePerKg)}/kg</TableCell>
+                          <TableCell>
+                            <Badge variant={statusVariant(batch.status)}>{batch.status}</Badge>
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex flex-wrap justify-end gap-2">
+                              {batch.status === "open" && (
+                                <>
+                                  <Button size="sm" variant="outline" onClick={() => openEdit(batch)} disabled={!user.isVerified}>Edit</Button>
+                                  <Button size="sm" variant="outline" onClick={() => setStatusTarget({ batch, next: "dispatched" })} disabled={!user.isVerified}>Mark Dispatched</Button>
+                                  <Button size="sm" variant="danger" onClick={() => setStatusTarget({ batch, next: "cancelled" })} disabled={!user.isVerified}>Cancel Batch</Button>
+                                </>
+                              )}
+                              {batch.status === "dispatched" && (
+                                <Button size="sm" variant="outline" onClick={() => setStatusTarget({ batch, next: "delivered" })} disabled={!user.isVerified}>Mark Delivered</Button>
+                              )}
+                              <Button asChild size="sm" variant="outline">
+                                <Link href={`/dashboard/operator/my-batches/${batch.id}`}>View Orders</Link>
+                              </Button>
+                              <Button size="sm" variant="outline" onClick={() => setDeleteTarget(batch)}>Delete</Button>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </div>
+
+              <div className="grid gap-4 p-4 lg:hidden">
                 {batches.map((batch) => {
                   const soldKg = Math.max(0, batch.totalKg - batch.availableKg);
                   return (
-                    <TableRow key={batch.id}>
-                      <TableCell>
-                        <div className="flex items-center gap-3">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={batch.image} alt={batch.title} className="h-12 w-12 rounded-md border border-slate-200 object-cover" />
-                          <div>
-                            <p className="font-medium text-slate-900">{batch.title}</p>
-                            <p className="text-xs text-slate-500">{batch.cropName} • {batch.district}</p>
+                    <div key={batch.id} className="rounded-lg border border-slate-200 bg-white p-4">
+                      <div className="flex items-start gap-3">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={batch.image} alt={batch.title} className="h-16 w-16 shrink-0 rounded-md border border-slate-200 object-cover" />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                              <p className="font-medium text-slate-900">{batch.title}</p>
+                              <p className="text-xs text-slate-500">{batch.cropName} • {batch.district}</p>
+                            </div>
+                            <Badge variant={statusVariant(batch.status)}>{batch.status}</Badge>
                           </div>
                         </div>
-                      </TableCell>
-                      <TableCell>{formatDate(batch.harvestDate)}</TableCell>
-                      <TableCell>{formatKg(soldKg)} / {formatKg(batch.totalKg)}</TableCell>
-                      <TableCell>{formatMoney(batch.pricePerKg)}/kg</TableCell>
-                      <TableCell>
-                        <Badge variant={statusVariant(batch.status)}>{batch.status}</Badge>
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex flex-wrap justify-end gap-2">
-                          {batch.status === "open" && (
-                            <>
-                              <Button size="sm" variant="outline" onClick={() => openEdit(batch)} disabled={!user.isVerified}>Edit</Button>
-                              <Button size="sm" variant="outline" onClick={() => setStatusTarget({ batch, next: "dispatched" })} disabled={!user.isVerified}>Mark Dispatched</Button>
-                              <Button size="sm" variant="danger" onClick={() => setStatusTarget({ batch, next: "cancelled" })} disabled={!user.isVerified}>Cancel Batch</Button>
-                            </>
-                          )}
-                          {batch.status === "dispatched" && (
-                            <Button size="sm" variant="outline" onClick={() => setStatusTarget({ batch, next: "delivered" })} disabled={!user.isVerified}>Mark Delivered</Button>
-                          )}
-                          <Button asChild size="sm" variant="outline">
-                            <Link href={`/dashboard/operator/my-batches/${batch.id}`}>View Orders</Link>
-                          </Button>
-                          <Button size="sm" variant="outline" onClick={() => setDeleteTarget(batch)}>Delete</Button>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                        <div>
+                          <p className="text-xs text-slate-500">Harvest</p>
+                          <p className="font-medium text-slate-900">{formatDate(batch.harvestDate)}</p>
                         </div>
-                      </TableCell>
-                    </TableRow>
+                        <div>
+                          <p className="text-xs text-slate-500">Sold / Total</p>
+                          <p className="font-medium text-slate-900">{formatKg(soldKg)} / {formatKg(batch.totalKg)}</p>
+                        </div>
+                        <div>
+                          <p className="text-xs text-slate-500">Price</p>
+                          <p className="font-medium text-slate-900">{formatMoney(batch.pricePerKg)}/kg</p>
+                        </div>
+                        <div>
+                          <p className="text-xs text-slate-500">Available</p>
+                          <p className="font-medium text-slate-900">{formatKg(batch.availableKg)}</p>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {batch.status === "open" && (
+                          <>
+                            <Button size="sm" variant="outline" onClick={() => openEdit(batch)} disabled={!user.isVerified}>Edit</Button>
+                            <Button size="sm" variant="outline" onClick={() => setStatusTarget({ batch, next: "dispatched" })} disabled={!user.isVerified}>Mark Dispatched</Button>
+                            <Button size="sm" variant="danger" onClick={() => setStatusTarget({ batch, next: "cancelled" })} disabled={!user.isVerified}>Cancel Batch</Button>
+                          </>
+                        )}
+                        {batch.status === "dispatched" && (
+                          <Button size="sm" variant="outline" onClick={() => setStatusTarget({ batch, next: "delivered" })} disabled={!user.isVerified}>Mark Delivered</Button>
+                        )}
+                        <Button asChild size="sm" variant="outline">
+                          <Link href={`/dashboard/operator/my-batches/${batch.id}`}>View Orders</Link>
+                        </Button>
+                        <Button size="sm" variant="outline" onClick={() => setDeleteTarget(batch)}>Delete</Button>
+                      </div>
+                    </div>
                   );
                 })}
-              </TableBody>
-            </Table>
+              </div>
+            </>
           )}
         </CardContent>
       </Card>
