@@ -15,6 +15,7 @@ import {
 import { apiFetch } from "@/lib/api";
 import { formatKg, formatMoney, orderStatusVariant, paymentStatusVariant } from "@/lib/utils";
 import type { Order } from "@/types/domain";
+import { StatCard } from "@/components/dashboard/stat-card";
 
 export function BatchOrdersData({
   batchId,
@@ -61,7 +62,7 @@ export function BatchOrdersData({
   if (error) return <p className="text-sm text-red-700">{error}</p>;
   if (!orders) {
     return (
-      <p className="flex items-center gap-2 text-sm text-slate-600">
+      <p className="flex items-center gap-2 text-sm text-muted">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading orders...
       </p>
     );
@@ -69,44 +70,21 @@ export function BatchOrdersData({
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Total orders</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">{summary.totalOrders}</p>
-            <p className="mt-0.5 text-xs text-slate-500">{summary.paidCount} paid</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Total kg sold</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">{formatKg(summary.totalKgSold)}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Kg left</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">
-              {typeof availableKg === "number" ? formatKg(availableKg) : "-"}
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Batch revenue</p>
-            <p className="mt-1 text-2xl font-semibold text-green-700">{formatMoney(summary.revenue)}</p>
-          </CardContent>
-        </Card>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard label="Total orders" value={summary.totalOrders} hint={`${summary.paidCount} paid`} />
+        <StatCard label="Total kg sold" value={formatKg(summary.totalKgSold)} />
+        <StatCard label="Kg left" value={typeof availableKg === "number" ? formatKg(availableKg) : "-"} />
+        <StatCard label="Batch revenue" value={formatMoney(summary.revenue)} emphasis />
       </div>
 
       {!orders.length ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
-          <PackageOpen className="mx-auto h-8 w-8 text-slate-400" />
-          <p className="mt-3 font-medium text-slate-800">No pre-orders for this batch</p>
-          <p className="mt-1 text-sm text-slate-600">Orders appear here after buyers start pre-ordering.</p>
+        <div className="rounded-2xl border border-dashed border-line bg-soft-green/40 p-10 text-center">
+          <PackageOpen className="mx-auto h-8 w-8 text-forest-400" />
+          <p className="mt-3 font-display font-semibold text-forest-950">No pre-orders for this batch</p>
+          <p className="mt-1 text-sm text-muted">Orders appear here after buyers start pre-ordering.</p>
         </div>
       ) : (
-        <Card className="overflow-hidden">
+        <Card className="overflow-hidden border-line/80">
           <CardContent className="px-0 sm:px-6">
             <div className="overflow-x-auto">
               <Table>

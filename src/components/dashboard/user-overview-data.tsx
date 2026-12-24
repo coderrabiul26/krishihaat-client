@@ -56,7 +56,7 @@ export function UserOverviewData({ userName }: { userName: string }) {
   if (error) return <p className="text-sm text-red-700">{error}</p>;
   if (!orders || !payments) {
     return (
-      <p className="flex items-center gap-2 text-sm text-slate-600">
+      <p className="flex items-center gap-2 text-sm text-muted">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading your overview…
       </p>
     );
@@ -65,8 +65,8 @@ export function UserOverviewData({ userName }: { userName: string }) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-sm text-slate-600">Welcome back, {userName || "buyer"}.</p>
-        <p className="mt-1 text-xs text-slate-500">Stats below are calculated from your own orders and validated payments.</p>
+        <p className="text-sm text-muted">Welcome back, {userName || "buyer"}.</p>
+        <p className="mt-1 text-xs text-muted">Stats below are calculated from your own orders and validated payments.</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

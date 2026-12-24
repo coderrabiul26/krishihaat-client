@@ -16,7 +16,7 @@ export function UserAvatar({
       <img
         src={user.image}
         alt={user.name || "Profile"}
-        className={cn("h-9 w-9 rounded-full border border-green-200 object-cover", className)}
+        className={cn("h-9 w-9 rounded-full border border-forest-200 object-cover", className)}
       />
     );
   }
@@ -24,7 +24,7 @@ export function UserAvatar({
   return (
     <div
       className={cn(
-        "flex h-9 w-9 items-center justify-center rounded-full border border-green-200 bg-green-700 text-sm font-semibold text-white",
+        "flex h-9 w-9 items-center justify-center rounded-full border border-forest-200 bg-forest-700 text-sm font-semibold text-white",
         className,
       )}
     >

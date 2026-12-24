@@ -44,7 +44,7 @@ export function AdminTransactionsData() {
   if (error) return <p className="text-sm text-red-700">{error}</p>;
   if (!result) {
     return (
-      <p className="flex items-center gap-2 text-sm text-slate-600">
+      <p className="flex items-center gap-2 text-sm text-muted">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading transactions…
       </p>
     );
@@ -52,14 +52,14 @@ export function AdminTransactionsData() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-green-200 bg-green-50 p-4">
-        <p className="text-xs font-medium uppercase tracking-wide text-green-800">Total valid revenue</p>
-        <p className="mt-1 text-2xl font-semibold text-green-900">{formatMoney(result.totalValidRevenue)}</p>
-        <p className="mt-1 text-xs text-green-800">Sums every VALID payment record, regardless of the status filter below.</p>
+      <div className="rounded-2xl border border-forest-200 bg-soft-green/70 p-5">
+        <p className="eyebrow">Total valid revenue</p>
+        <p className="mt-1 font-display text-2xl font-semibold text-forest-900">{formatMoney(result.totalValidRevenue)}</p>
+        <p className="mt-1 text-xs text-muted">Sums every VALID payment record, regardless of the status filter below.</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <label htmlFor="payment-status-filter" className="text-sm font-medium text-slate-700">
+        <label htmlFor="payment-status-filter" className="text-sm font-medium text-forest-900">
           Filter by status
         </label>
         <Select
@@ -74,17 +74,17 @@ export function AdminTransactionsData() {
             </option>
           ))}
         </Select>
-        <p className="text-sm text-slate-500">{result.transactions.length} record{result.transactions.length === 1 ? "" : "s"}</p>
+        <p className="text-sm text-muted">{result.transactions.length} record{result.transactions.length === 1 ? "" : "s"}</p>
       </div>
 
       {!result.transactions.length ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
-          <CreditCard className="mx-auto h-8 w-8 text-slate-400" />
-          <p className="mt-3 font-medium text-slate-800">No transactions found</p>
-          <p className="mt-1 text-sm text-slate-600">Try another status filter.</p>
+        <div className="rounded-2xl border border-dashed border-line bg-soft-green/40 p-10 text-center">
+          <CreditCard className="mx-auto h-8 w-8 text-forest-400" />
+          <p className="mt-3 font-display font-semibold text-forest-950">No transactions found</p>
+          <p className="mt-1 text-sm text-muted">Try another status filter.</p>
         </div>
       ) : (
-        <div className="rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <Table>
             <TableHeader>
               <TableRow>
@@ -104,11 +104,11 @@ export function AdminTransactionsData() {
                   <TableCell className="font-medium">{transaction.tranId}</TableCell>
                   <TableCell>
                     <p>{transaction.buyerName || "—"}</p>
-                    <p className="text-xs text-slate-500">{transaction.buyerEmail}</p>
+                    <p className="text-xs text-muted">{transaction.buyerEmail}</p>
                   </TableCell>
                   <TableCell>
                     <p>{transaction.farmName || "—"}</p>
-                    <p className="text-xs text-slate-500">{transaction.operatorEmail}</p>
+                    <p className="text-xs text-muted">{transaction.operatorEmail}</p>
                   </TableCell>
                   <TableCell>{transaction.cropName}</TableCell>
                   <TableCell className="font-medium">{formatMoney(transaction.amount)}</TableCell>

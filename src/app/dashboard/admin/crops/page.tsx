@@ -159,18 +159,18 @@ function CropsManager() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-slate-600">{crops.length} crop{crops.length === 1 ? "" : "s"}</p>
+        <p className="text-sm text-muted">{crops.length} crop{crops.length === 1 ? "" : "s"}</p>
         <Button onClick={openCreate}>Add Crop</Button>
       </div>
 
       <Card>
         <CardContent className="p-0">
           {loading ? (
-            <div className="p-6 text-sm text-slate-600">Loading crops...</div>
+            <div className="p-6 text-sm text-muted">Loading crops...</div>
           ) : crops.length === 0 ? (
             <div className="p-8 text-center">
-              <p className="font-medium text-slate-900">No crops yet.</p>
-              <p className="mt-1 text-sm text-slate-600">Add the first crop so verified operators can create harvest batches.</p>
+              <p className="font-medium text-forest-950">No crops yet.</p>
+              <p className="mt-1 text-sm text-muted">Add the first crop so verified operators can create harvest batches.</p>
             </div>
           ) : (
             <Table>
@@ -189,10 +189,10 @@ function CropsManager() {
                     <TableCell>
                       <div className="flex items-center gap-3">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={crop.image} alt={crop.name} className="h-10 w-10 rounded-md object-cover border border-slate-200" />
+                        <img src={crop.image} alt={crop.name} className="h-10 w-10 rounded-lg border border-line object-cover" />
                         <div>
-                          <p className="font-medium text-slate-900">{crop.name}</p>
-                          <p className="max-w-[280px] truncate text-xs text-slate-500">{crop.description}</p>
+                          <p className="font-medium text-forest-950">{crop.name}</p>
+                          <p className="max-w-[280px] truncate text-xs text-muted">{crop.description}</p>
                         </div>
                       </div>
                     </TableCell>
@@ -251,7 +251,7 @@ function CropsManager() {
               <Label htmlFor="description">Description</Label>
               <Textarea id="description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} required maxLength={2000} />
             </div>
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-forest-900">
               <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
               Active (available for new batches)
             </label>

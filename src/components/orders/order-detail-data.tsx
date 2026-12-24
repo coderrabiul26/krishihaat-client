@@ -32,14 +32,14 @@ export function OrderDetailData({ id }: { id: string }) {
 
   if (loading) {
     return (
-      <p className="flex items-center gap-2 text-sm text-slate-600">
+      <p className="flex items-center gap-2 text-sm text-forest-700">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading order…
       </p>
     );
   }
   if (error || !order) {
     return (
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900">
+      <div className="rounded-xl border border-harvest-200 bg-harvest-50 p-6 text-sm text-harvest-900">
         {error || "Order not found."}
       </div>
     );

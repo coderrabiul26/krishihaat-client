@@ -19,7 +19,7 @@ export default function OrderDetailsPage() {
           <OrderDetailData id={id} />
           <Link
             href="/dashboard/orders"
-            className="inline-block text-sm font-medium text-green-700 underline-offset-4 hover:underline"
+            className="inline-block text-sm font-semibold text-forest-800 underline-offset-4 hover:underline"
           >
             ← Back to my orders
           </Link>

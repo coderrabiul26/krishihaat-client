@@ -237,7 +237,7 @@ function MyBatchesManager({ user }: { user: AppUser }) {
   return (
     <div className="space-y-4">
       {!user.isVerified && (
-        <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="rounded-xl border border-harvest-200 bg-harvest-50 px-4 py-3 text-sm font-medium text-harvest-900">
           Your account is waiting for admin verification. You can view your batches, but creating or changing batches is blocked until verification.
         </div>
       )}
@@ -245,11 +245,11 @@ function MyBatchesManager({ user }: { user: AppUser }) {
       <Card>
         <CardContent className="p-0">
           {loading ? (
-            <div className="p-6 text-sm text-slate-600">Loading your batches...</div>
+            <div className="p-6 text-sm text-muted">Loading your batches...</div>
           ) : batches.length === 0 ? (
             <div className="p-8 text-center">
-              <p className="font-medium text-slate-900">No batches yet.</p>
-              <p className="mt-1 text-sm text-slate-600">Create your first harvest batch to start receiving pre-orders.</p>
+              <p className="font-medium text-forest-950">No batches yet.</p>
+              <p className="mt-1 text-sm text-muted">Create your first harvest batch to start receiving pre-orders.</p>
             </div>
           ) : (
             <>
@@ -273,10 +273,10 @@ function MyBatchesManager({ user }: { user: AppUser }) {
                           <TableCell>
                             <div className="flex items-center gap-3">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={batch.image} alt={batch.title} className="h-12 w-12 rounded-md border border-slate-200 object-cover" />
+                              <img src={batch.image} alt={batch.title} className="h-12 w-12 rounded-lg border border-line object-cover" />
                               <div>
-                                <p className="font-medium text-slate-900">{batch.title}</p>
-                                <p className="text-xs text-slate-500">{batch.cropName} • {batch.district}</p>
+                                <p className="font-medium text-forest-950">{batch.title}</p>
+                                <p className="text-xs text-muted">{batch.cropName} • {batch.district}</p>
                               </div>
                             </div>
                           </TableCell>
@@ -315,15 +315,15 @@ function MyBatchesManager({ user }: { user: AppUser }) {
                 {batches.map((batch) => {
                   const soldKg = Math.max(0, batch.totalKg - batch.availableKg);
                   return (
-                    <div key={batch.id} className="rounded-lg border border-slate-200 bg-white p-4">
+                    <div key={batch.id} className="rounded-xl border border-line bg-surface p-4 shadow-card">
                       <div className="flex items-start gap-3">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={batch.image} alt={batch.title} className="h-16 w-16 shrink-0 rounded-md border border-slate-200 object-cover" />
+                        <img src={batch.image} alt={batch.title} className="h-16 w-16 shrink-0 rounded-lg border border-line object-cover" />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <div>
-                              <p className="font-medium text-slate-900">{batch.title}</p>
-                              <p className="text-xs text-slate-500">{batch.cropName} • {batch.district}</p>
+                              <p className="font-medium text-forest-950">{batch.title}</p>
+                              <p className="text-xs text-muted">{batch.cropName} • {batch.district}</p>
                             </div>
                             <Badge variant={statusVariant(batch.status)}>{batch.status}</Badge>
                           </div>
@@ -332,20 +332,20 @@ function MyBatchesManager({ user }: { user: AppUser }) {
 
                       <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                         <div>
-                          <p className="text-xs text-slate-500">Harvest</p>
-                          <p className="font-medium text-slate-900">{formatDate(batch.harvestDate)}</p>
+                          <p className="text-xs text-muted">Harvest</p>
+                          <p className="font-medium text-forest-950">{formatDate(batch.harvestDate)}</p>
                         </div>
                         <div>
-                          <p className="text-xs text-slate-500">Sold / Total</p>
-                          <p className="font-medium text-slate-900">{formatKg(soldKg)} / {formatKg(batch.totalKg)}</p>
+                          <p className="text-xs text-muted">Sold / Total</p>
+                          <p className="font-medium text-forest-950">{formatKg(soldKg)} / {formatKg(batch.totalKg)}</p>
                         </div>
                         <div>
-                          <p className="text-xs text-slate-500">Price</p>
-                          <p className="font-medium text-slate-900">{formatMoney(batch.pricePerKg)}/kg</p>
+                          <p className="text-xs text-muted">Price</p>
+                          <p className="font-medium text-forest-950">{formatMoney(batch.pricePerKg)}/kg</p>
                         </div>
                         <div>
-                          <p className="text-xs text-slate-500">Available</p>
-                          <p className="font-medium text-slate-900">{formatKg(batch.availableKg)}</p>
+                          <p className="text-xs text-muted">Available</p>
+                          <p className="font-medium text-forest-950">{formatKg(batch.availableKg)}</p>
                         </div>
                       </div>
 
@@ -438,7 +438,7 @@ function MyBatchesManager({ user }: { user: AppUser }) {
                   <Input id="edit-deliveryCharge" type="number" min="0" step="0.01" value={form.deliveryCharge} onChange={(e) => setField("deliveryCharge", e.target.value)} required />
                 </div>
               </div>
-              <p className="text-xs text-slate-500">Already sold: {formatKg(Math.max(0, editing.totalKg - editing.availableKg))}. New total kg must not be below this amount.</p>
+              <p className="text-xs text-muted">Already sold: {formatKg(Math.max(0, editing.totalKg - editing.availableKg))}. New total kg must not be below this amount.</p>
               <div className="flex justify-end gap-2">
                 <Button type="button" variant="outline" onClick={() => { setEditing(null); setForm(null); }}>Cancel</Button>
                 <Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save Changes"}</Button>

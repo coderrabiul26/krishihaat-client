@@ -138,7 +138,7 @@ function AddBatchForm({ user }: { user: AppUser }) {
   return (
     <div className="space-y-4">
       {!user.isVerified && (
-        <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="rounded-xl border border-harvest-200 bg-harvest-50 px-4 py-3 text-sm font-medium text-harvest-900">
           Your account is waiting for admin verification. You can create batches after you are verified.
         </div>
       )}
@@ -158,7 +158,7 @@ function AddBatchForm({ user }: { user: AppUser }) {
                   ))}
                 </Select>
                 {!loadingCrops && crops.length === 0 && (
-                  <p className="mt-1 text-xs text-amber-700">No active crops are available. An admin must add/activate a crop first.</p>
+                  <p className="mt-1 text-xs text-harvest-700">No active crops are available. An admin must add/activate a crop first.</p>
                 )}
               </div>
               <div>
@@ -215,15 +215,15 @@ function AddBatchForm({ user }: { user: AppUser }) {
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
                 <Label>Operator name (read-only)</Label>
-                <Input value={user.name || ""} readOnly className="bg-slate-50" />
+                <Input value={user.name || ""} readOnly className="bg-soft-green/50 text-muted" />
               </div>
               <div>
                 <Label>Operator email (read-only)</Label>
-                <Input value={user.email} readOnly className="bg-slate-50" />
+                <Input value={user.email} readOnly className="bg-soft-green/50 text-muted" />
               </div>
               <div>
                 <Label>Farm / group name (read-only)</Label>
-                <Input value={user.farmName || ""} readOnly className="bg-slate-50" />
+                <Input value={user.farmName || ""} readOnly className="bg-soft-green/50 text-muted" />
               </div>
             </div>
 

@@ -37,7 +37,7 @@ function BatchOrdersForId({ id }: { id: string }) {
   if (error) return <p className="text-sm text-red-700">{error}</p>;
   if (loading || !batch) {
     return (
-      <p className="flex items-center gap-2 text-sm text-slate-600">
+      <p className="flex items-center gap-2 text-sm text-muted">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading batch orders…
       </p>
     );
@@ -46,8 +46,8 @@ function BatchOrdersForId({ id }: { id: string }) {
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-sm font-medium text-slate-900">{batch.title}</p>
-        <p className="mt-1 text-sm text-slate-600">{batch.cropName} · {batch.district}</p>
+        <p className="font-display text-lg font-semibold text-forest-950">{batch.title}</p>
+        <p className="mt-1 text-sm text-muted">{batch.cropName} · {batch.district}</p>
       </div>
       <BatchOrdersData batchId={batch.id} availableKg={batch.availableKg} />
     </div>

@@ -52,7 +52,7 @@ export function AdminBatchesData() {
   if (error) return <p className="text-sm text-red-700">{error}</p>;
   if (!batches) {
     return (
-      <p className="flex items-center gap-2 text-sm text-slate-600">
+      <p className="flex items-center gap-2 text-sm text-muted">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading batches…
       </p>
     );
@@ -61,7 +61,7 @@ export function AdminBatchesData() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <label htmlFor="batch-status-filter" className="text-sm font-medium text-slate-700">
+        <label htmlFor="batch-status-filter" className="text-sm font-medium text-forest-900">
           Filter by status
         </label>
         <Select
@@ -76,17 +76,17 @@ export function AdminBatchesData() {
             </option>
           ))}
         </Select>
-        <p className="text-sm text-slate-500">{batches.length} batch{batches.length === 1 ? "" : "es"}</p>
+        <p className="text-sm text-muted">{batches.length} batch{batches.length === 1 ? "" : "es"}</p>
       </div>
 
       {!batches.length ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
-          <PackageOpen className="mx-auto h-8 w-8 text-slate-400" />
-          <p className="mt-3 font-medium text-slate-800">No batches found</p>
-          <p className="mt-1 text-sm text-slate-600">Try another status filter.</p>
+        <div className="rounded-2xl border border-dashed border-line bg-soft-green/40 p-10 text-center">
+          <PackageOpen className="mx-auto h-8 w-8 text-forest-400" />
+          <p className="mt-3 font-display font-semibold text-forest-950">No batches found</p>
+          <p className="mt-1 text-sm text-muted">Try another status filter.</p>
         </div>
       ) : (
-        <div className="rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <Table>
             <TableHeader>
               <TableRow>
@@ -106,17 +106,17 @@ export function AdminBatchesData() {
                     <div className="flex items-center gap-3">
                       {/* Batch images are arbitrary URLs stored by the operator. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={batch.image} alt="" className="h-10 w-10 rounded-md object-cover" />
+                      <img src={batch.image} alt="" className="h-10 w-10 rounded-lg border border-line object-cover" />
                       <div className="max-w-xs">
-                        <p className="font-medium text-slate-900">{batch.title}</p>
-                        <p className="text-xs text-slate-500">{batch.district}</p>
+                        <p className="font-medium text-forest-950">{batch.title}</p>
+                        <p className="text-xs text-muted">{batch.district}</p>
                       </div>
                     </div>
                   </TableCell>
                   <TableCell>{batch.cropName}</TableCell>
                   <TableCell>
                     <p>{batch.farmName || batch.operatorName || "—"}</p>
-                    <p className="text-xs text-slate-500">{batch.operatorEmail}</p>
+                    <p className="text-xs text-muted">{batch.operatorEmail}</p>
                   </TableCell>
                   <TableCell>{formatDate(batch.harvestDate)}</TableCell>
                   <TableCell>{formatKg(batch.totalKg - batch.availableKg)} / {formatKg(batch.totalKg)}</TableCell>

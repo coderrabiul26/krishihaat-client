@@ -69,17 +69,17 @@ export function MyOrdersData() {
   if (error) return <p className="text-sm text-red-700">{error}</p>;
   if (!orders) {
     return (
-      <p className="flex items-center gap-2 text-sm text-slate-600">
+      <p className="flex items-center gap-2 text-sm text-muted">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading your orders…
       </p>
     );
   }
   if (!orders.length) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
-        <PackageOpen className="mx-auto h-8 w-8 text-slate-400" />
-        <p className="mt-3 font-medium text-slate-800">No pre-orders yet</p>
-        <p className="mt-1 text-sm text-slate-600">Browse open harvest batches to place your first pre-order.</p>
+      <div className="rounded-2xl border border-dashed border-line bg-soft-green/40 p-10 text-center">
+        <PackageOpen className="mx-auto h-8 w-8 text-forest-400" />
+        <p className="mt-3 font-display font-semibold text-forest-950">No pre-orders yet</p>
+        <p className="mt-1 text-sm text-muted">Browse open harvest batches to place your first pre-order.</p>
       </div>
     );
   }
@@ -98,10 +98,10 @@ export function MyOrdersData() {
               type="button"
               onClick={() => setStatusFilter(filter.value)}
               className={cn(
-                "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+                "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
                 active
-                  ? "border-green-700 bg-green-700 text-white"
-                  : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
+                  ? "border-forest-800 bg-forest-700 text-white shadow-sm"
+                  : "border-line bg-surface text-forest-900 hover:bg-soft-green",
               )}
             >
               {filter.label} ({count})
@@ -111,16 +111,16 @@ export function MyOrdersData() {
       </div>
 
       {filteredOrders.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
-          <p className="font-medium text-slate-800">No {statusFilter} orders found</p>
-          <p className="mt-1 text-sm text-slate-600">Try selecting another status filter.</p>
+        <div className="rounded-2xl border border-dashed border-line bg-soft-green/40 p-8 text-center">
+          <p className="font-semibold text-forest-950">No {statusFilter} orders found</p>
+          <p className="mt-1 text-sm text-muted">Try selecting another status filter.</p>
           <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => setStatusFilter("all")}>
             Show all orders
           </Button>
         </div>
       ) : (
         <>
-          <Card className="hidden overflow-hidden lg:block">
+          <Card className="hidden overflow-hidden border-line/80 lg:block">
             <CardContent className="px-0">
               <div className="overflow-x-auto">
                 <Table>
@@ -146,30 +146,30 @@ export function MyOrdersData() {
                               <img
                                 src={order.image}
                                 alt={order.batchTitle}
-                                className="h-12 w-12 shrink-0 rounded-md border border-slate-200 object-cover"
+                                className="h-12 w-12 shrink-0 rounded-lg border border-line object-cover"
                                 loading="lazy"
                               />
                             ) : null}
                             <div className="min-w-0">
-                              <p className="font-medium text-slate-900">{order.batchTitle}</p>
+                              <p className="font-semibold text-forest-950">{order.batchTitle}</p>
                               <p className="text-sm">{order.cropName}</p>
-                              <p className="text-xs text-slate-500">{order.farmName}</p>
+                              <p className="text-xs text-muted">{order.farmName}</p>
                             </div>
                           </div>
                         </TableCell>
                         <TableCell>
                           <p className="font-medium">{formatKg(order.quantityKg)}</p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-muted">
                             {formatMoney(order.pricePerKg)} per kg · harvest {formatDate(order.harvestDate)}
                           </p>
                         </TableCell>
                         <TableCell>
                           <p className="font-medium">{order.deliveryDistrict}</p>
-                          <p className="text-xs text-slate-500">{order.deliveryAddress}</p>
+                          <p className="text-xs text-muted">{order.deliveryAddress}</p>
                         </TableCell>
                         <TableCell>
-                          <p className="font-semibold text-green-700">{formatMoney(order.totalAmount)}</p>
-                          <p className="text-xs text-slate-500">Delivery {formatMoney(order.deliveryCharge)}</p>
+                          <p className="font-semibold text-forest-800">{formatMoney(order.totalAmount)}</p>
+                          <p className="text-xs text-muted">Delivery {formatMoney(order.deliveryCharge)}</p>
                         </TableCell>
                         <TableCell>
                           <Badge variant={orderStatusVariant(order.status)}>{order.status}</Badge>
@@ -179,14 +179,14 @@ export function MyOrdersData() {
                             {order.paymentStatus.replace("_", " ")}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-xs text-slate-500">
+                        <TableCell className="text-xs text-muted">
                           <p>{formatDateTime(order.createdAt)}</p>
                           <p className="font-mono">{order.tranId}</p>
                         </TableCell>
                         <TableCell>
                           <Link
                             href={`/batches/${order.batchId}`}
-                            className="text-sm font-medium text-green-700 underline-offset-4 hover:underline"
+                            className="text-sm font-medium text-forest-800 underline-offset-4 hover:underline"
                           >
                             View batch details
                           </Link>
@@ -234,17 +234,17 @@ export function MyPaymentsData() {
   if (error) return <p className="text-sm text-red-700">{error}</p>;
   if (!payments) {
     return (
-      <p className="flex items-center gap-2 text-sm text-slate-600">
+      <p className="flex items-center gap-2 text-sm text-muted">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading payment history…
       </p>
     );
   }
   if (!payments.length) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
-        <PackageOpen className="mx-auto h-8 w-8 text-slate-400" />
-        <p className="mt-3 font-medium text-slate-800">No transactions yet</p>
-        <p className="mt-1 text-sm text-slate-600">Your Stripe transactions will appear here.</p>
+      <div className="rounded-2xl border border-dashed border-line bg-soft-green/40 p-10 text-center">
+        <PackageOpen className="mx-auto h-8 w-8 text-forest-400" />
+        <p className="mt-3 font-display font-semibold text-forest-950">No transactions yet</p>
+        <p className="mt-1 text-sm text-muted">Your Stripe transactions will appear here.</p>
       </div>
     );
   }

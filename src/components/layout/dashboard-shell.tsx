@@ -90,14 +90,14 @@ export function DashboardShell({
   };
 
   if (loading) {
-    return <main className="mx-auto max-w-6xl px-4 py-10 text-sm text-slate-600">Loading dashboard...</main>;
+    return <main className="px-4 py-10 text-sm text-muted">Loading dashboard...</main>;
   }
 
   if (!user) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-10">
-        <div className="rounded-xl border border-red-200 bg-red-50 p-6">
-          <p className="font-medium text-red-800">Unable to load dashboard.</p>
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-6">
+          <p className="font-semibold text-red-800">Unable to load dashboard.</p>
           <p className="mt-2 text-sm text-red-700">{error || "Please login again."}</p>
           <div className="mt-4 flex gap-3">
             <Button asChild variant="outline"><Link href="/">Home</Link></Button>
@@ -111,9 +111,9 @@ export function DashboardShell({
   if (allowedRoles && !allowedRoles.includes(user.role)) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-10">
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-6">
-          <p className="text-lg font-semibold text-amber-950">Forbidden</p>
-          <p className="mt-2 text-sm text-amber-900">This page is not available for your account role.</p>
+        <div className="rounded-2xl border border-harvest-200 bg-harvest-50 p-6">
+          <p className="font-display text-lg font-semibold text-harvest-900">Forbidden</p>
+          <p className="mt-2 text-sm text-harvest-800">This page is not available for your account role.</p>
           <div className="mt-4 flex gap-3">
             <Button asChild variant="outline"><Link href="/dashboard">Go to my dashboard</Link></Button>
             <Button asChild variant="outline"><Link href="/">Home</Link></Button>
@@ -124,15 +124,15 @@ export function DashboardShell({
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6">
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div className="w-full px-4 py-6">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
         {/* Dashboard top bar: user photo, name, role, Home link */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-canvas/70 px-4 py-3">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="inline-flex rounded-md border border-slate-200 p-2 text-slate-700 hover:bg-slate-50 md:hidden"
+              className="inline-flex rounded-lg border border-line p-2 text-forest-900 hover:bg-soft-green md:hidden"
               aria-label={mobileOpen ? "Close dashboard menu" : "Open dashboard menu"}
               aria-expanded={mobileOpen}
             >
@@ -141,30 +141,30 @@ export function DashboardShell({
             <button
               type="button"
               onClick={() => setCollapsed((v) => !v)}
-              className="hidden rounded-md border border-slate-200 p-2 text-slate-700 hover:bg-slate-50 md:inline-flex"
+              className="hidden rounded-lg border border-line p-2 text-forest-900 hover:bg-soft-green md:inline-flex"
               aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             >
               {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
             </button>
-            <span className="font-semibold text-green-950">KrishiHaat Dashboard</span>
+            <span className="font-display text-base font-semibold text-forest-950">KrishiHaat Dashboard</span>
           </div>
 
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-forest-900 hover:bg-soft-green"
             >
               <Home className="h-4 w-4" />
               <span className="hidden sm:inline">Back to Home</span>
             </Link>
-            <div className="flex items-center gap-2 border-l border-slate-200 pl-3">
+            <div className="flex items-center gap-2 border-l border-line pl-3">
               <UserAvatar user={user} />
               <div className="hidden text-sm sm:block">
-                <p className="font-medium text-slate-900">{user.name || user.email}</p>
+                <p className="font-semibold text-forest-950">{user.name || user.email}</p>
                 <div className="mt-0.5 flex items-center gap-2">
                   <RoleBadge role={user.role} />
                   {user.role === "operator" && !user.isVerified && (
-                    <span className="text-xs text-amber-700">unverified</span>
+                    <span className="text-xs font-medium text-harvest-700">unverified</span>
                   )}
                 </div>
               </div>
@@ -177,7 +177,7 @@ export function DashboardShell({
           {/* Collapsible sidebar (desktop) */}
           <aside
             className={cn(
-              "hidden shrink-0 border-r border-slate-200 bg-slate-50/60 transition-all duration-200 md:block",
+              "hidden shrink-0 border-r border-line bg-soft-green/40 transition-all duration-200 md:block",
               collapsed ? "w-16" : "w-60",
             )}
           >
@@ -190,20 +190,20 @@ export function DashboardShell({
               <button
                 type="button"
                 aria-label="Close dashboard menu"
-                className="absolute inset-0 bg-slate-900/40"
+                className="absolute inset-0 bg-forest-950/50"
                 onClick={() => setMobileOpen(false)}
               />
-              <aside className="absolute left-0 top-0 h-full w-64 border-r border-slate-200 bg-white shadow-xl">
+              <aside className="absolute left-0 top-0 h-full w-64 border-r border-line bg-surface shadow-elevated">
                 <DashboardNav role={user.role} onNavigate={() => setMobileOpen(false)} />
               </aside>
             </div>
           )}
 
-          <div className="min-w-0 flex-1 p-5 sm:p-6">
-            <div className="mb-6">
-              <p className="text-sm font-medium text-green-800">KrishiHaat Dashboard</p>
-              <h1 className="mt-1 text-2xl font-semibold text-slate-900">{title}</h1>
-              {description && <p className="mt-1 text-sm text-slate-600">{description}</p>}
+          <div className="min-w-0 flex-1 bg-canvas/40 p-5 sm:p-6">
+            <div className="mb-6 border-b border-line pb-5">
+              <p className="eyebrow">KrishiHaat Dashboard</p>
+              <h1 className="section-title mt-1">{title}</h1>
+              {description && <p className="mt-1.5 text-sm text-muted">{description}</p>}
             </div>
             {children(user)}
           </div>

@@ -38,7 +38,7 @@ export function PaymentHistoryTable({ payments }: { payments: PaymentRecord[] })
                   <TableCell className="font-medium">
                     <Link
                       href={`/batches/${payment.batchId}`}
-                      className="text-slate-900 underline-offset-4 hover:text-green-700 hover:underline"
+                      className="text-forest-950 underline-offset-4 hover:text-forest-800 hover:underline"
                     >
                       {payment.cropName}
                     </Link>
@@ -47,7 +47,7 @@ export function PaymentHistoryTable({ payments }: { payments: PaymentRecord[] })
                   <TableCell>
                     <Link
                       href={`/orders/${payment.orderId}`}
-                      className="text-green-700 underline-offset-4 hover:underline"
+                      className="text-forest-800 underline-offset-4 hover:underline"
                     >
                       View order
                     </Link>
@@ -56,10 +56,10 @@ export function PaymentHistoryTable({ payments }: { payments: PaymentRecord[] })
                   <TableCell>
                     <Badge variant={gatewayStatusVariant(payment.status)}>{payment.status}</Badge>
                   </TableCell>
-                  <TableCell className="text-xs text-slate-500">
+                  <TableCell className="text-xs text-muted">
                     {payment.cardType || "—"}
                   </TableCell>
-                  <TableCell className="text-xs text-slate-500">
+                  <TableCell className="text-xs text-muted">
                     {formatDateTime(payment.createdAt)}
                   </TableCell>
                 </TableRow>

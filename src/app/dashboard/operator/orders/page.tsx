@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
+import { Select } from "@/components/ui/select";
 import { BatchOrdersData } from "@/components/orders/batch-orders-data";
 import { apiFetch } from "@/lib/api";
 import type { Batch } from "@/types/domain";
@@ -40,16 +41,16 @@ function BatchOrdersSelector() {
   if (error) return <p className="text-sm text-red-700">{error}</p>;
   if (!batches) {
     return (
-      <p className="flex items-center gap-2 text-sm text-slate-600">
+      <p className="flex items-center gap-2 text-sm text-muted">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading your batches…
       </p>
     );
   }
   if (!batches.length) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
-        <p className="font-medium text-slate-800">No batches yet</p>
-        <p className="mt-1 text-sm text-slate-600">Create a batch before reviewing pre-orders.</p>
+      <div className="rounded-2xl border border-dashed border-line bg-soft-green/40 p-10 text-center">
+        <p className="font-display font-semibold text-forest-950">No batches yet</p>
+        <p className="mt-1 text-sm text-muted">Create a batch before reviewing pre-orders.</p>
       </div>
     );
   }
@@ -59,21 +60,21 @@ function BatchOrdersSelector() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
-        <label htmlFor="batch" className="text-sm font-medium text-slate-700">
+        <label htmlFor="batch" className="text-sm font-medium text-forest-900">
           Select batch
         </label>
-        <select
+        <Select
           id="batch"
           value={selected}
           onChange={(event) => setSelected(event.target.value)}
-          className="h-10 rounded-md border border-slate-300 bg-white px-3 text-sm"
+          className="w-72"
         >
           {batches.map((batch) => (
             <option key={batch.id} value={batch.id}>
               {batch.title}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
       {selectedBatch && (
         <BatchOrdersData batchId={selectedBatch.id} availableKg={selectedBatch.availableKg} />
@@ -92,7 +93,7 @@ export default function OperatorOrdersPage() {
       {() => (
         <Suspense
           fallback={
-            <p className="flex items-center gap-2 text-sm text-slate-600">
+            <p className="flex items-center gap-2 text-sm text-muted">
               <Loader2 className="h-4 w-4 animate-spin" /> Loading your batches…
             </p>
           }

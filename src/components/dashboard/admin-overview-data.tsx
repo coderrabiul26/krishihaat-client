@@ -45,7 +45,7 @@ export function AdminOverviewData() {
   if (error) return <p className="text-sm text-red-700">{error}</p>;
   if (!stats) {
     return (
-      <p className="flex items-center gap-2 text-sm text-slate-600">
+      <p className="flex items-center gap-2 text-sm text-muted">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading platform overview…
       </p>
     );
@@ -66,11 +66,11 @@ export function AdminOverviewData() {
 
       <RevenueChart data={stats.revenueByCategory} />
 
-      <Card>
+      <Card className="border-line/80">
         <CardContent className="flex flex-wrap items-center justify-between gap-3 p-5">
           <div>
-            <p className="font-medium text-slate-900">Keep the marketplace healthy</p>
-            <p className="mt-1 text-sm text-slate-600">Review pending operators, batches and transactions from the admin tools.</p>
+            <p className="font-semibold text-forest-950">Keep the marketplace healthy</p>
+            <p className="mt-1 text-sm text-muted">Review pending operators, batches and transactions from the admin tools.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Button asChild>

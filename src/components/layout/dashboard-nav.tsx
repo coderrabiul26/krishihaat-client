@@ -60,7 +60,7 @@ export function DashboardNav({
   return (
     <nav className="flex h-full flex-col gap-1 p-3" aria-label="Dashboard navigation">
       {!collapsed && (
-        <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-forest-700">
           Dashboard
         </p>
       )}
@@ -78,11 +78,11 @@ export function DashboardNav({
             onClick={onNavigate}
             title={collapsed ? item.label : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
               collapsed && "justify-center px-2",
               active
-                ? "bg-green-50 text-green-800"
-                : "text-slate-700 hover:bg-slate-50 hover:text-slate-900",
+                ? "bg-forest-800 text-white shadow-sm"
+                : "text-forest-900/80 hover:bg-forest-100/70 hover:text-forest-950",
             )}
           >
             <Icon className="h-4 w-4 shrink-0" />
@@ -97,7 +97,7 @@ export function DashboardNav({
           onClick={onNavigate}
           title={collapsed ? "Back to Home" : undefined}
           className={cn(
-            "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50",
+            "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-forest-800 transition-colors hover:bg-forest-100/70",
             collapsed && "justify-center px-2",
           )}
         >

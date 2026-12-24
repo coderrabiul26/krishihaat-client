@@ -19,7 +19,7 @@ const copy = {
     title: "Payment confirmed",
     message: "Your payment was verified with Stripe and your pre-order is confirmed.",
     icon: CheckCircle2,
-    color: "text-green-700",
+    color: "text-forest-700",
   },
   fail: {
     title: "Payment failed",
@@ -31,7 +31,7 @@ const copy = {
     title: "Payment cancelled",
     message: "You cancelled the payment. No money was charged.",
     icon: AlertTriangle,
-    color: "text-amber-700",
+    color: "text-harvest-700",
   },
 } as const;
 
@@ -45,7 +45,7 @@ export function PaymentResult({ kind, tranId, orderId, batchId, refundPending, r
       <Card className="border-line/80">
         <CardContent className="p-8 text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-line bg-soft-green/70">
-            <Icon className={`h-9 w-9 ${isRefund ? "text-amber-700" : item.color}`} />
+            <Icon className={`h-9 w-9 ${isRefund ? "text-harvest-700" : item.color}`} />
           </div>
           <h1 className="page-title mt-5">
             {isRefund ? "Payment received — order cancelled" : item.title}

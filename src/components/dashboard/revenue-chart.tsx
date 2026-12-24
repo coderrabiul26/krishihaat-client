@@ -17,14 +17,14 @@ export function RevenueChart({ data }: { data: CategoryRevenue[] }) {
   const height = Math.max(110, rows.length * rowHeight + 30);
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="border-line/80">
+      <CardHeader className="border-b border-line/70">
         <CardTitle>Revenue by crop category</CardTitle>
-        <p className="text-sm text-slate-600">Generated from validated Stripe payments in MongoDB.</p>
+        <p className="text-sm text-muted">Generated from validated Stripe payments in MongoDB.</p>
       </CardHeader>
-      <CardContent>
+      <CardContent className="pt-5">
         {!rows.length ? (
-          <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-600">
+          <div className="rounded-xl border border-dashed border-line bg-soft-green/40 p-8 text-center text-sm text-muted">
             No validated revenue to chart yet.
           </div>
         ) : (
@@ -37,17 +37,29 @@ export function RevenueChart({ data }: { data: CategoryRevenue[] }) {
               aria-label="Bar chart of revenue by crop category"
               className="min-w-[560px]"
             >
+              {[0.25, 0.5, 0.75, 1].map((fraction) => (
+                <line
+                  key={fraction}
+                  x1={labelWidth}
+                  x2={labelWidth + barWidth}
+                  y1={18 - 8 + (1 - fraction) * (rows.length * rowHeight)}
+                  y2={18 - 8 + (1 - fraction) * (rows.length * rowHeight)}
+                  stroke="#E3E8DF"
+                  strokeDasharray="3 4"
+                />
+              ))}
               {rows.map((row, index) => {
                 const y = 18 + index * rowHeight;
                 const length = max > 0 ? Math.max(2, (row.revenue / max) * barWidth) : 2;
+                const isTop = index === 0 && max > 0;
                 return (
                   <g key={row.category}>
-                    <text x={labelWidth - 10} y={y + 16} textAnchor="end" className="fill-slate-600 text-[12px]">
+                    <text x={labelWidth - 10} y={y + 16} textAnchor="end" className="fill-muted text-[12px]">
                       {shortLabel(row.category)}
                     </text>
-                    <rect x={labelWidth} y={y} width={barWidth} height={22} rx={5} className="fill-slate-100" />
-                    <rect x={labelWidth} y={y} width={length} height={22} rx={5} className="fill-green-600" />
-                    <text x={labelWidth + barWidth + 10} y={y + 16} className="fill-slate-800 text-[12px] font-medium">
+                    <rect x={labelWidth} y={y} width={barWidth} height={22} rx={5} className="fill-forest-50" />
+                    <rect x={labelWidth} y={y} width={length} height={22} rx={5} className={isTop ? "fill-harvest-400" : "fill-forest-600"} />
+                    <text x={labelWidth + barWidth + 10} y={y + 16} className="fill-forest-950 text-[12px] font-semibold">
                       {formatMoney(row.revenue)}
                     </text>
                   </g>

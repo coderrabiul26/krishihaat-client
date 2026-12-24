@@ -13,13 +13,14 @@ export function StatCard({
   emphasis?: boolean;
 }) {
   return (
-    <Card>
+    <Card className="relative overflow-hidden border-line/80 transition-shadow hover:shadow-card-hover">
+      <span className="absolute inset-x-0 top-0 h-0.5 bg-harvest-300/70" />
       <CardContent className="p-5">
-        <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
-        <p className={cn("mt-2 text-2xl font-semibold", emphasis ? "text-green-700" : "text-slate-900")}>
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
+        <p className={cn("mt-2 font-display text-2xl font-semibold", emphasis ? "text-forest-800" : "text-forest-950")}>
           {value}
         </p>
-        {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+        {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
       </CardContent>
     </Card>
   );

@@ -27,7 +27,7 @@ function UserPhoto({ user }: { user: AdminUser }) {
     );
   }
   return (
-    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 text-sm font-semibold text-green-800">
+    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-forest-200 bg-forest-100 text-sm font-semibold text-forest-800">
       {(user.name || user.email || "?").slice(0, 1).toUpperCase()}
     </span>
   );
@@ -82,7 +82,7 @@ export function AdminUsersData() {
   if (error) return <p className="text-sm text-red-700">{error}</p>;
   if (!users) {
     return (
-      <p className="flex items-center gap-2 text-sm text-slate-600">
+      <p className="flex items-center gap-2 text-sm text-muted">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading users…
       </p>
     );
@@ -91,7 +91,7 @@ export function AdminUsersData() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <label htmlFor="role-filter" className="text-sm font-medium text-slate-700">
+        <label htmlFor="role-filter" className="text-sm font-medium text-forest-900">
           Filter by role
         </label>
         <Select id="role-filter" value={role} onChange={(e) => setRole(e.target.value)} className="w-44">
@@ -101,17 +101,17 @@ export function AdminUsersData() {
             </option>
           ))}
         </Select>
-        <p className="text-sm text-slate-500">{users.length} account{users.length === 1 ? "" : "s"}</p>
+        <p className="text-sm text-muted">{users.length} account{users.length === 1 ? "" : "s"}</p>
       </div>
 
       {!users.length ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
-          <Users className="mx-auto h-8 w-8 text-slate-400" />
-          <p className="mt-3 font-medium text-slate-800">No users found</p>
-          <p className="mt-1 text-sm text-slate-600">Try another role filter.</p>
+        <div className="rounded-2xl border border-dashed border-line bg-soft-green/40 p-10 text-center">
+          <Users className="mx-auto h-8 w-8 text-forest-400" />
+          <p className="mt-3 font-display font-semibold text-forest-950">No users found</p>
+          <p className="mt-1 text-sm text-muted">Try another role filter.</p>
         </div>
       ) : (
-        <div className="rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <Table>
             <TableHeader>
               <TableRow>
@@ -140,7 +140,7 @@ export function AdminUsersData() {
                         {user.isVerified ? "Verified" : "Pending"}
                       </Badge>
                     ) : (
-                      <span className="text-slate-400">—</span>
+                      <span className="text-forest-400">—</span>
                     )}
                   </TableCell>
                   <TableCell>
@@ -159,7 +159,7 @@ export function AdminUsersData() {
                             : "Verify"}
                       </Button>
                     ) : (
-                      <span className="text-slate-400">—</span>
+                      <span className="text-forest-400">—</span>
                     )}
                   </TableCell>
                 </TableRow>

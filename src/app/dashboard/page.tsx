@@ -45,5 +45,5 @@ export default function DashboardPage() {
     };
   }, [router]);
 
-  return <main className="p-8 text-sm text-slate-600">{status}</main>;
+  return <main className="p-8 text-sm text-muted">{status}</main>;
 }
