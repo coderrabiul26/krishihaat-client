@@ -127,16 +127,16 @@ export function HarvestAssistant() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <Card className="border-green-100">
+      <Card className="border-line/80">
         <CardContent className="p-0">
-          <div className="border-b border-slate-200 px-5 py-4">
+          <div className="border-b border-line/70 px-5 py-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-100 text-green-800">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest-100 text-forest-800">
                 <Bot className="h-5 w-5" />
               </div>
               <div>
-                <p className="font-semibold text-slate-900">Harvest Assistant</p>
-                <p className="text-xs text-slate-500">Answers are based on live open batch data.</p>
+                <p className="font-semibold text-forest-950">Harvest Assistant</p>
+                <p className="text-xs text-muted">Answers are based on live open batch data.</p>
               </div>
             </div>
           </div>
@@ -147,8 +147,8 @@ export function HarvestAssistant() {
                 <div
                   className={
                     message.role === "user"
-                      ? "max-w-[85%] rounded-2xl rounded-br-md bg-green-700 px-4 py-3 text-sm text-white"
-                      : "max-w-[85%] rounded-2xl rounded-bl-md bg-slate-100 px-4 py-3 text-sm text-slate-800"
+                      ? "max-w-[85%] rounded-2xl rounded-br-md bg-forest-700 px-4 py-3 text-sm text-white shadow-sm"
+                      : "max-w-[85%] rounded-2xl rounded-bl-md border border-line/70 bg-soft-green/60 px-4 py-3 text-sm text-ink"
                   }
                 >
                   <p className="whitespace-pre-wrap leading-6">{message.text}</p>
@@ -159,13 +159,13 @@ export function HarvestAssistant() {
                         <Link
                           key={batch.id}
                           href={`/batches/${batch.id}`}
-                          className="block rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-800 hover:border-green-300 hover:bg-green-50"
+                          className="block rounded-xl border border-line bg-surface px-3 py-2 text-ink transition-colors hover:border-forest-300 hover:bg-soft-green"
                         >
-                          <p className="font-medium text-slate-900">{batch.title}</p>
-                          <p className="mt-1 text-xs text-slate-600">
+                          <p className="font-semibold text-forest-950">{batch.title}</p>
+                          <p className="mt-1 text-xs text-muted">
                             {batch.cropName} · {batch.district} · Harvest {formatDate(batch.harvestDate)}
                           </p>
-                          <p className="mt-1 text-xs text-slate-600">
+                          <p className="mt-1 text-xs text-muted">
                             {formatMoney(batch.pricePerKg)}/kg · {formatKg(batch.availableKg)} available
                           </p>
                         </Link>
@@ -178,7 +178,7 @@ export function HarvestAssistant() {
 
             {loading && (
               <div className="flex justify-start">
-                <div className="rounded-2xl rounded-bl-md bg-slate-100 px-4 py-3 text-sm text-slate-700">
+                <div className="rounded-2xl rounded-bl-md border border-line/70 bg-soft-green/60 px-4 py-3 text-sm text-muted">
                   <p className="flex items-center gap-2">
                     <Loader2 className="h-4 w-4 animate-spin" />
                     Thinking...
@@ -189,11 +189,11 @@ export function HarvestAssistant() {
             <div ref={endRef} />
           </div>
 
-          <div className="border-t border-slate-200 px-5 py-4">
+          <div className="border-t border-line/70 px-5 py-4">
             {error && <p className="mb-3 text-sm text-red-700">{error}</p>}
 
             {isLoggedIn === false && (
-              <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+              <div className="mb-3 rounded-xl border border-harvest-200 bg-harvest-50 p-3 text-sm text-harvest-900">
                 Please{" "}
                 <Link href="/login?next=/ai-assistant" className="font-medium underline">
                   log in
@@ -218,7 +218,7 @@ export function HarvestAssistant() {
                 disabled={loading}
               />
               <div className="flex items-center justify-between gap-3">
-                <p className="text-xs text-slate-500">Buyer account required. Gemini runs on the server.</p>
+                <p className="text-xs text-muted">Buyer account required. Gemini runs on the server.</p>
                 <Button type="submit" disabled={loading || !input.trim()}>
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                   Send
@@ -230,10 +230,10 @@ export function HarvestAssistant() {
       </Card>
 
       <div className="space-y-4">
-        <Card>
+        <Card className="border-line/80">
           <CardContent className="p-5">
-            <p className="inline-flex items-center gap-2 text-sm font-medium text-green-800">
-              <Sparkles className="h-4 w-4" />
+            <p className="inline-flex items-center gap-2 text-sm font-semibold text-forest-800">
+              <Sparkles className="h-4 w-4 text-harvest-500" />
               Try asking
             </p>
             <div className="mt-3 space-y-2">
@@ -242,7 +242,7 @@ export function HarvestAssistant() {
                   key={question}
                   type="button"
                   onClick={() => void sendMessage(question)}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-50"
+                  className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-left text-sm text-ink transition-colors hover:border-forest-300 hover:bg-soft-green"
                   disabled={loading}
                 >
                   {question}
@@ -252,9 +252,9 @@ export function HarvestAssistant() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardContent className="p-5 text-sm text-slate-600">
-            <p className="font-medium text-slate-900">What this assistant can do</p>
+        <Card className="border-line/80">
+          <CardContent className="p-5 text-sm text-muted">
+            <p className="font-semibold text-forest-950">What this assistant can do</p>
             <ul className="mt-3 list-disc space-y-2 pl-5">
               <li>Find open batches by crop, district, or harvest timing.</li>
               <li>Explain prices and availability from current platform data.</li>

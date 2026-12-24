@@ -55,16 +55,16 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-950 text-slate-200">
+    <footer className="border-t border-harvest-400/30 bg-forest-950 text-forest-100">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link href="/" className="inline-flex items-center gap-2">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-600 text-white">
+          <Link href="/" className="inline-flex items-center gap-2" aria-label="KrishiHaat home">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest-700 text-white shadow-sm">
               <Leaf className="h-5 w-5" />
             </span>
-            <span className="text-xl font-bold tracking-tight text-white">KrishiHaat</span>
+            <span className="font-display text-xl font-semibold tracking-tight text-white">KrishiHaat</span>
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">
+          <p className="mt-4 max-w-xs text-sm leading-6 text-forest-200/80">
             Farm-to-home harvest pre-orders across Bangladesh. Fresh crops, fair prices, and direct support for verified farmer groups.
           </p>
           <div className="mt-5 flex items-center gap-3">
@@ -77,7 +77,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={social.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 text-slate-300 transition-colors hover:border-green-500 hover:bg-green-600 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-forest-700 text-forest-200 transition-colors hover:border-harvest-400 hover:bg-forest-800 hover:text-white"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -91,7 +91,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2 text-sm">
             {quickLinks.map((link) => (
               <li key={link.href + link.label}>
-                <Link href={link.href} className="text-slate-400 transition-colors hover:text-green-400">
+                <Link href={link.href} className="text-forest-200/80 transition-colors hover:text-harvest-300">
                   {link.label}
                 </Link>
               </li>
@@ -101,10 +101,10 @@ export function SiteFooter() {
 
         <div>
           <h3 className="text-sm font-semibold uppercase tracking-wide text-white">Crop Categories</h3>
-          <ul className="mt-4 space-y-2 text-sm text-slate-400">
+          <ul className="mt-4 space-y-2 text-sm text-forest-200/80">
             {CROP_CATEGORIES.map((category) => (
               <li key={category}>
-                <Link href={`/batches?category=${encodeURIComponent(category)}`} className="transition-colors hover:text-green-400">
+                <Link href={`/batches?category=${encodeURIComponent(category)}`} className="transition-colors hover:text-harvest-300">
                   {category}
                 </Link>
               </li>
@@ -114,25 +114,25 @@ export function SiteFooter() {
 
         <div>
           <h3 className="text-sm font-semibold uppercase tracking-wide text-white">Contact</h3>
-          <ul className="mt-4 space-y-3 text-sm text-slate-400">
+          <ul className="mt-4 space-y-3 text-sm text-forest-200/80">
             <li className="flex items-start gap-3">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />
-              <a href="mailto:support@krishihaat.com" className="hover:text-green-400">support@krishihaat.com</a>
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-harvest-300" />
+              <a href="mailto:support@krishihaat.com" className="hover:text-harvest-300">support@krishihaat.com</a>
             </li>
             <li className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />
-              <a href="tel:+8801700000000" className="hover:text-green-400">+880 1700-000000</a>
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-harvest-300" />
+              <a href="tel:+8801700000000" className="hover:text-harvest-300">+880 1700-000000</a>
             </li>
             <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-harvest-300" />
               <span>Dhaka, Bangladesh</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-slate-800">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-forest-800">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-sm text-forest-300 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} KrishiHaat. All rights reserved.</p>
           <p>Fresh from farm to home.</p>
         </div>

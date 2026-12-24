@@ -42,19 +42,21 @@ export function PaymentResult({ kind, tranId, orderId, batchId, refundPending, r
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-12">
-      <Card>
+      <Card className="border-line/80">
         <CardContent className="p-8 text-center">
-          <Icon className={`mx-auto h-12 w-12 ${isRefund ? "text-amber-700" : item.color}`} />
-          <h1 className="mt-4 text-2xl font-semibold text-slate-900">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-line bg-soft-green/70">
+            <Icon className={`h-9 w-9 ${isRefund ? "text-amber-700" : item.color}`} />
+          </div>
+          <h1 className="page-title mt-5">
             {isRefund ? "Payment received — order cancelled" : item.title}
           </h1>
-          <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-muted">
             {isRefund
               ? "Sold out, refund pending. This batch no longer had enough stock before your order could be confirmed. Your payment was verified and recorded; please contact support for a refund."
               : item.message}
           </p>
           {reason === "gateway_error" && (
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-muted">
               The gateway could not be reached. Check your orders before retrying to avoid a duplicate payment.
             </p>
           )}

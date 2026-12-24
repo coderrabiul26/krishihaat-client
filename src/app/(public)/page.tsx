@@ -16,7 +16,7 @@ export default async function Home() {
   const batches = data?.batches ?? [];
 
   return (
-    <div className="bg-gradient-to-b from-green-50 via-stone-50 to-white">
+    <div className="bg-canvas">
       <HomeContent batches={batches} />
     </div>
   );

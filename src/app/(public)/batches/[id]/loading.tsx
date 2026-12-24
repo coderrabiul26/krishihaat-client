@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function BatchDetailsLoading() {
   return (
-    <div className="bg-stone-50">
+    <div className="bg-canvas">
       <main className="mx-auto max-w-6xl px-4 py-10">
         <Skeleton className="h-4 w-28" />
         <div className="mt-4 grid gap-8 lg:grid-cols-2">

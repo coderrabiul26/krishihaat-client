@@ -8,6 +8,8 @@ import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import type { AppUser } from "@/types";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { RoleBadge } from "@/components/layout/role-badge";
 
 const publicLinks = [
   { href: "/", label: "Home" },
@@ -27,18 +29,6 @@ function dashboardHref(role: AppUser["role"]) {
   return "/dashboard/user";
 }
 
-function roleLabel(role: AppUser["role"]) {
-  if (role === "admin") return "Admin";
-  if (role === "operator") return "Operator";
-  return "User";
-}
-
-function roleBadgeClass(role: AppUser["role"]) {
-  if (role === "admin") return "bg-amber-100 text-amber-900 border-amber-200";
-  if (role === "operator") return "bg-blue-100 text-blue-900 border-blue-200";
-  return "bg-green-100 text-green-900 border-green-200";
-}
-
 function Avatar({ user }: { user: AppUser }) {
   const initial = (user.name || user.email || "U").trim().charAt(0).toUpperCase();
   if (user.image) {
@@ -47,12 +37,12 @@ function Avatar({ user }: { user: AppUser }) {
       <img
         src={user.image}
         alt={user.name || "Profile"}
-        className="h-9 w-9 rounded-full border border-green-200 object-cover"
+        className="h-9 w-9 rounded-full border border-forest-200 object-cover"
       />
     );
   }
   return (
-    <div className="flex h-9 w-9 items-center justify-center rounded-full border border-green-200 bg-green-700 text-sm font-semibold text-white">
+    <div className="flex h-9 w-9 items-center justify-center rounded-full border border-forest-200 bg-forest-700 text-sm font-semibold text-white">
       {initial}
     </div>
   );
@@ -117,13 +107,13 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-green-100 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/90">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="KrishiHaat home">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-700 text-white shadow-sm">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest-700 text-white shadow-sm">
             <Leaf className="h-5 w-5" />
           </span>
-          <span className="text-xl font-bold tracking-tight text-green-900">KrishiHaat</span>
+          <span className="font-display text-xl font-semibold tracking-tight text-forest-950">KrishiHaat</span>
         </Link>
 
         {/* Desktop nav */}
@@ -135,10 +125,10 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                   active
-                    ? "bg-green-50 text-green-800"
-                    : "text-slate-700 hover:bg-slate-50 hover:text-green-800",
+                    ? "bg-soft-green text-forest-900 shadow-[inset_0_-2px_0_0_#CFA03E]"
+                    : "text-ink/80 hover:bg-soft-green hover:text-forest-900",
                 )}
               >
                 {link.label}
@@ -149,45 +139,40 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-3 md:flex">
           {!authChecked ? (
-            <div className="h-9 w-20 animate-pulse rounded-md bg-slate-100" />
+            <div className="h-9 w-20 animate-pulse rounded-md bg-forest-100/80" />
           ) : user ? (
             <div className="relative" ref={dropdownRef}>
               <button
                 type="button"
                 onClick={() => setDropdownOpen((v) => !v)}
-                className="flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-3 text-sm hover:bg-slate-50"
+                className="flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-3 text-sm transition-colors hover:border-forest-300 hover:bg-soft-green"
                 aria-haspopup="menu"
                 aria-expanded={dropdownOpen}
                 aria-label="Open user menu"
               >
                 <Avatar user={user} />
-                <span className="max-w-[120px] truncate font-medium text-slate-800">
+                <span className="max-w-[120px] truncate font-medium text-forest-950">
                   {user.name || "Account"}
                 </span>
-                <ChevronDown className="h-4 w-4 text-slate-500" />
+                <ChevronDown className="h-4 w-4 text-muted" />
               </button>
 
               {dropdownOpen && (
                 <div
-                  className="absolute right-0 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
+                  className="absolute right-0 mt-2 w-64 rounded-xl border border-line bg-surface p-2 shadow-card-hover"
                   role="menu"
                 >
-                  <div className="border-b border-slate-100 px-3 py-3">
-                    <p className="truncate text-sm font-semibold text-slate-900">{user.name || "KrishiHaat User"}</p>
-                    <p className="truncate text-xs text-slate-500">{user.email}</p>
-                    <span
-                      className={cn(
-                        "mt-2 inline-flex rounded-full border px-2 py-0.5 text-xs font-medium",
-                        roleBadgeClass(user.role),
-                      )}
-                    >
-                      {roleLabel(user.role)}
-                    </span>
+                  <div className="border-b border-line px-3 py-3">
+                    <p className="truncate text-sm font-semibold text-forest-950">{user.name || "KrishiHaat User"}</p>
+                    <p className="truncate text-xs text-muted">{user.email}</p>
+                    <div className="mt-2">
+                      <RoleBadge role={user.role} />
+                    </div>
                   </div>
                   <div className="py-1">
                     <Link
                       href={dashboardHref(user.role)}
-                      className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink hover:bg-soft-green"
                       role="menuitem"
                       onClick={() => setDropdownOpen(false)}
                     >
@@ -197,7 +182,7 @@ export function SiteHeader() {
                     <button
                       type="button"
                       onClick={logout}
-                      className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"
                       role="menuitem"
                     >
                       <LogOut className="h-4 w-4" />
@@ -209,18 +194,12 @@ export function SiteHeader() {
             </div>
           ) : (
             <>
-              <Link
-                href="/login"
-                className="rounded-md px-4 py-2 text-sm font-medium text-green-800 hover:bg-green-50"
-              >
-                Login
-              </Link>
-              <Link
-                href="/register"
-                className="rounded-md bg-green-700 px-4 py-2 text-sm font-medium text-white hover:bg-green-800"
-              >
-                Register
-              </Link>
+              <Button asChild variant="outline">
+                <Link href="/login">Login</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/register">Register</Link>
+              </Button>
             </>
           )}
         </div>
@@ -228,7 +207,7 @@ export function SiteHeader() {
         {/* Mobile toggle */}
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-md border border-slate-200 p-2 text-slate-700 hover:bg-slate-50 md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-line p-2 text-forest-900 hover:bg-soft-green md:hidden"
           onClick={() => setMobileOpen((v) => !v)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
@@ -240,7 +219,7 @@ export function SiteHeader() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div id="mobile-nav" className="border-t border-slate-100 bg-white md:hidden">
+        <div id="mobile-nav" className="border-t border-line bg-surface md:hidden">
           <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3" aria-label="Mobile navigation">
             {publicLinks.map((link) => {
               const active = isActive(pathname, link.href);
@@ -249,8 +228,8 @@ export function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "rounded-md px-3 py-2 text-sm font-medium",
-                    active ? "bg-green-50 text-green-800" : "text-slate-700 hover:bg-slate-50",
+                    "rounded-lg px-3 py-2 text-sm font-medium",
+                    active ? "bg-soft-green text-forest-900" : "text-ink/80 hover:bg-soft-green",
                   )}
                 >
                   {link.label}
@@ -258,25 +237,23 @@ export function SiteHeader() {
               );
             })}
 
-            <div className="mt-2 border-t border-slate-100 pt-3">
+            <div className="mt-2 border-t border-line pt-3">
               {!authChecked ? (
-                <div className="h-10 animate-pulse rounded-md bg-slate-100" />
+                <div className="h-10 animate-pulse rounded-md bg-forest-100/80" />
               ) : user ? (
                 <div className="space-y-2">
-                  <div className="flex items-center gap-3 rounded-md px-3 py-2">
+                  <div className="flex items-center gap-3 rounded-lg px-3 py-2">
                     <Avatar user={user} />
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-900">{user.name || "KrishiHaat User"}</p>
+                      <p className="truncate text-sm font-semibold text-forest-950">{user.name || "KrishiHaat User"}</p>
                       <div className="mt-1 flex items-center gap-2">
-                        <span className={cn("inline-flex rounded-full border px-2 py-0.5 text-xs font-medium", roleBadgeClass(user.role))}>
-                          {roleLabel(user.role)}
-                        </span>
+                        <RoleBadge role={user.role} />
                       </div>
                     </div>
                   </div>
                   <Link
                     href={dashboardHref(user.role)}
-                    className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-soft-green"
                   >
                     <LayoutDashboard className="h-4 w-4" />
                     Dashboard
@@ -284,7 +261,7 @@ export function SiteHeader() {
                   <button
                     type="button"
                     onClick={logout}
-                    className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-red-700 hover:bg-red-50"
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-red-700 hover:bg-red-50"
                   >
                     <LogOut className="h-4 w-4" />
                     Logout
@@ -292,12 +269,12 @@ export function SiteHeader() {
                 </div>
               ) : (
                 <div className="flex gap-2 px-1">
-                  <Link href="/login" className="flex-1 rounded-md border border-green-700 px-4 py-2 text-center text-sm font-medium text-green-800 hover:bg-green-50">
-                    Login
-                  </Link>
-                  <Link href="/register" className="flex-1 rounded-md bg-green-700 px-4 py-2 text-center text-sm font-medium text-white hover:bg-green-800">
-                    Register
-                  </Link>
+                  <Button asChild variant="outline" className="flex-1">
+                    <Link href="/login">Login</Link>
+                  </Button>
+                  <Button asChild className="flex-1">
+                    <Link href="/register">Register</Link>
+                  </Button>
                 </div>
               )}
             </div>

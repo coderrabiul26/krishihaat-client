@@ -10,11 +10,11 @@ export function TableBody({ className, ...props }: React.HTMLAttributes<HTMLTabl
   return <tbody className={cn("[&_tr:last-child]:border-0", className)} {...props} />;
 }
 export function TableRow({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) {
-  return <tr className={cn("border-b border-slate-200 transition-colors hover:bg-slate-50/60", className)} {...props} />;
+  return <tr className={cn("border-b border-line transition-colors hover:bg-soft-green/60", className)} {...props} />;
 }
 export function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) {
-  return <th className={cn("h-11 px-3 text-left align-middle font-medium text-slate-600", className)} {...props} />;
+  return <th className={cn("h-11 bg-soft-green/60 px-3 text-left align-middle text-xs font-semibold uppercase tracking-wide text-forest-800", className)} {...props} />;
 }
 export function TableCell({ className, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) {
-  return <td className={cn("p-3 align-middle text-slate-800", className)} {...props} />;
+  return <td className={cn("p-3 align-middle text-ink", className)} {...props} />;
 }

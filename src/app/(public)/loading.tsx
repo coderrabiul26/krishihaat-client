@@ -4,7 +4,7 @@ import { BatchCardSkeleton } from "@/components/batches/batch-card-skeleton";
 
 export default function HomeLoading() {
   return (
-    <div className="bg-gradient-to-b from-green-50 via-stone-50 to-white">
+    <div className="bg-gradient-to-b from-soft-green/70 via-canvas to-canvas">
       <main>
         <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center">
           <div className="space-y-4">
@@ -17,10 +17,10 @@ export default function HomeLoading() {
               <Skeleton className="h-11 w-40" />
             </div>
           </div>
-          <Card className="border-green-100">
+          <Card className="border-line/80">
             <CardContent className="grid gap-4 p-6 sm:grid-cols-2">
               {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="rounded-lg bg-green-50/70 p-4 space-y-2">
+                <div key={i} className="space-y-2 rounded-xl border border-line/70 bg-soft-green/60 p-4">
                   <Skeleton className="h-4 w-28" />
                   <Skeleton className="h-4 w-full" />
                   <Skeleton className="h-4 w-5/6" />

@@ -3,14 +3,47 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8faf7;
-  --foreground: #172018;
+  --background: #fbf9f4;
+  --foreground: #18261e;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: #0c2a1f;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-forest-700;
+  }
+
+  .page-title {
+    @apply font-display text-3xl font-semibold tracking-tight text-forest-950 sm:text-4xl;
+  }
+
+  .section-title {
+    @apply font-display text-2xl font-semibold tracking-tight text-forest-950 sm:text-3xl;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
 }
 
 @layer utilities {
@@ -18,4 +51,3 @@ body {
     text-wrap: balance;
   }
 }
-

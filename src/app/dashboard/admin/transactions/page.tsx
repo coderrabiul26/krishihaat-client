@@ -7,7 +7,7 @@ export default function AdminTransactionsPage() {
   return (
     <DashboardShell
       title="Transactions"
-      description="Every payment attempt recorded by SSLCommerz."
+      description="Every payment attempt recorded by Stripe."
       allowedRoles={["admin"]}
     >
       {() => <AdminTransactionsData />}

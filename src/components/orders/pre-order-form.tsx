@@ -136,20 +136,20 @@ export function PreOrderForm({ batch }: Props) {
   }
 
   return (
-    <Card className="border-green-200 shadow-sm">
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <ShoppingBasket className="h-5 w-5 text-green-700" />
+    <Card className="border-line/80">
+      <CardHeader className="border-b border-line/70 pb-4">
+        <CardTitle className="flex items-center gap-2">
+          <ShoppingBasket className="h-5 w-5 text-forest-700" />
           Pre-order this harvest
         </CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="pt-5">
         {closed ? (
           <div className="space-y-3">
             <Button type="button" className="w-full" disabled>
               Pre-Order Now
             </Button>
-            <p className="text-sm text-slate-600">{unavailableReason}</p>
+            <p className="text-sm text-muted">{unavailableReason}</p>
           </div>
         ) : authLoading ? (
           <Button type="button" className="w-full" disabled>
@@ -167,7 +167,7 @@ export function PreOrderForm({ batch }: Props) {
             <Button type="button" className="w-full" disabled>
               Pre-Order Now
             </Button>
-            <p className="text-sm text-amber-800">Only buyers can place orders.</p>
+            <p className="text-sm text-harvest-800">Only buyers can place orders.</p>
           </div>
         ) : !showForm ? (
           <Button type="button" className="w-full" onClick={() => setShowForm(true)}>
@@ -178,11 +178,11 @@ export function PreOrderForm({ batch }: Props) {
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="buyerName">Buyer name</Label>
-                <Input id="buyerName" value={user.name || ""} readOnly className="bg-slate-50 text-slate-600" />
+                <Input id="buyerName" value={user.name || ""} readOnly className="bg-soft-green/50 text-muted" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="buyerEmail">Buyer email</Label>
-                <Input id="buyerEmail" value={user.email} readOnly className="bg-slate-50 text-slate-600" />
+                <Input id="buyerEmail" value={user.email} readOnly className="bg-soft-green/50 text-muted" />
               </div>
             </div>
 
@@ -198,7 +198,7 @@ export function PreOrderForm({ batch }: Props) {
                 onChange={(event) => setQuantity(event.target.value)}
                 required
               />
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-muted">
                 Minimum {formatKg(batch.minOrderKg)} · {formatKg(batch.availableKg)} available
               </p>
             </div>
@@ -244,20 +244,20 @@ export function PreOrderForm({ batch }: Props) {
               />
             </div>
 
-            <div className="rounded-lg bg-slate-50 p-3 text-sm">
+            <div className="rounded-xl border border-line/80 bg-soft-green/50 p-4 text-sm">
               <div className="flex justify-between">
-                <span className="text-slate-600">
+                <span className="text-muted">
                   {formatKg(Number.isFinite(amount) ? amount : 0)} × {formatMoney(batch.pricePerKg)}
                 </span>
-                <span>{formatMoney(subtotal)}</span>
+                <span className="font-medium text-ink">{formatMoney(subtotal)}</span>
               </div>
-              <div className="mt-1 flex justify-between text-slate-600">
+              <div className="mt-1.5 flex justify-between text-muted">
                 <span>Delivery charge</span>
-                <span>{formatMoney(deliveryCharge)}</span>
+                <span className="font-medium text-ink">{formatMoney(deliveryCharge)}</span>
               </div>
-              <div className="mt-2 flex justify-between border-t border-slate-200 pt-2 font-semibold">
+              <div className="mt-2.5 flex justify-between border-t border-line pt-2.5 font-semibold text-forest-950">
                 <span>Total payable</span>
-                <span className="text-green-700">{formatMoney(total)}</span>
+                <span className="text-forest-800">{formatMoney(total)}</span>
               </div>
             </div>
 
@@ -265,7 +265,7 @@ export function PreOrderForm({ batch }: Props) {
               {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {submitting ? "Opening secure payment..." : "Pay with Stripe"}
             </Button>
-            <p className="text-center text-xs text-slate-500">
+            <p className="text-center text-xs text-muted">
               Stock is reserved only after a verified Stripe payment.
             </p>
           </form>

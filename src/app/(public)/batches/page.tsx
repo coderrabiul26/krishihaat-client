@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { publicFetch } from "@/lib/public-api";
 import { BANGLADESH_DISTRICTS } from "@/lib/constants/districts";
 import { BATCH_SORT_OPTIONS, CROP_CATEGORIES } from "@/lib/constants/domain";
@@ -40,6 +41,18 @@ async function getBatches(params: SearchParams): Promise<PaginatedBatches> {
   return res.data ?? { batches: [], total: 0, page: 1, totalPages: 1 };
 }
 
+function pageItems(current: number, total: number): Array<number | "ellipsis"> {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  const items: Array<number | "ellipsis"> = [1];
+  if (start > 2) items.push("ellipsis");
+  for (let p = start; p <= end; p++) items.push(p);
+  if (end < total - 1) items.push("ellipsis");
+  items.push(total);
+  return items;
+}
+
 export default async function BatchesPage({
   searchParams,
 }: {
@@ -65,15 +78,15 @@ export default async function BatchesPage({
   };
 
   return (
-    <div className="bg-stone-50">
+    <div className="bg-canvas">
       <main className="mx-auto max-w-6xl px-4 py-10">
-        <div className="mb-6">
-          <p className="text-sm font-medium uppercase tracking-wide text-green-800">Browse harvests</p>
-          <h1 className="mt-1 text-3xl font-semibold text-slate-900">Open pre-order batches</h1>
-          <p className="mt-2 text-slate-600">Search by crop or title, filter by category and district, and sort by price or harvest date.</p>
+        <div className="mb-7 border-b border-line pb-5">
+          <p className="eyebrow">Browse harvests</p>
+          <h1 className="page-title mt-2">Open pre-order batches</h1>
+          <p className="mt-2 max-w-2xl leading-7 text-muted">Search by crop or title, filter by category and district, and sort by price or harvest date.</p>
         </div>
 
-        <Card className="mb-8">
+        <Card className="mb-8 border-line/80">
           <CardContent className="p-5">
             <form className="grid gap-4 md:grid-cols-5" action="/batches" method="GET">
               <div className="md:col-span-2">
@@ -111,7 +124,7 @@ export default async function BatchesPage({
                 <Button asChild type="button" variant="outline">
                   <Link href="/batches">Reset</Link>
                 </Button>
-                <p className="ml-auto text-sm text-slate-500">{data.total} result{data.total === 1 ? "" : "s"}</p>
+                <p className="ml-auto text-sm text-muted">{data.total} result{data.total === 1 ? "" : "s"}</p>
               </div>
             </form>
           </CardContent>
@@ -120,8 +133,11 @@ export default async function BatchesPage({
         {data.batches.length === 0 ? (
           <Card>
             <CardContent className="p-10 text-center">
-              <p className="text-lg font-medium text-slate-900">No batches found.</p>
-              <p className="mt-2 text-sm text-slate-600">Try a different search, category, district, or sort option.</p>
+              <p className="font-display text-lg font-semibold text-forest-950">No batches found.</p>
+              <p className="mt-2 text-sm text-muted">Try a different search, category, district, or sort option.</p>
+              <Button asChild variant="outline" className="mt-5">
+                <Link href="/batches">Reset filters</Link>
+              </Button>
             </CardContent>
           </Card>
         ) : (
@@ -132,19 +148,42 @@ export default async function BatchesPage({
               ))}
             </div>
 
-            <div className="mt-8 flex items-center justify-center gap-3">
-              <Button asChild variant="outline" disabled={page <= 1}>
+            <nav aria-label="Batch pagination" className="mt-10 flex flex-wrap items-center justify-center gap-2">
+              <Button asChild variant="outline" size="sm" disabled={page <= 1}>
                 <Link href={makePageHref(page - 1)} aria-disabled={page <= 1} className={page <= 1 ? "pointer-events-none opacity-50" : ""}>
                   Previous
                 </Link>
               </Button>
-              <p className="text-sm text-slate-600">Page {page} of {data.totalPages}</p>
-              <Button asChild variant="outline" disabled={page >= data.totalPages}>
+
+              <div className="flex items-center gap-1">
+                {pageItems(page, data.totalPages).map((item, index) =>
+                  item === "ellipsis" ? (
+                    <span key={`ellipsis-${index}`} className="px-2 text-sm text-muted">…</span>
+                  ) : (
+                    <Link
+                      key={item}
+                      href={makePageHref(item)}
+                      aria-current={item === page ? "page" : undefined}
+                      className={cn(
+                        "inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-2.5 text-sm font-medium transition-colors",
+                        item === page
+                          ? "border-forest-800 bg-forest-700 text-white shadow-sm"
+                          : "border-line bg-surface text-forest-900 hover:border-forest-300 hover:bg-soft-green",
+                      )}
+                    >
+                      {item}
+                    </Link>
+                  ),
+                )}
+              </div>
+
+              <Button asChild variant="outline" size="sm" disabled={page >= data.totalPages}>
                 <Link href={makePageHref(page + 1)} aria-disabled={page >= data.totalPages} className={page >= data.totalPages ? "pointer-events-none opacity-50" : ""}>
                   Next
                 </Link>
               </Button>
-            </div>
+              <p className="w-full text-center text-xs text-muted">Page {page} of {data.totalPages}</p>
+            </nav>
           </>
         )}
       </main>

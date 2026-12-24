@@ -26,9 +26,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-stone-50 text-slate-900 antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-canvas text-ink antialiased`}>
         {children}
-        <Toaster richColors position="top-right" />
+        <Toaster richColors position="top-right" toastOptions={{ className: "font-sans text-sm" }} />
       </body>
     </html>
   );
